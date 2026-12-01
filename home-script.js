@@ -1,0 +1,265 @@
+// ==========================================================================
+// CENTRAL DISTRIBUTED STATE ENGINE
+// ==========================================================================
+let currentLanguage = 'en';
+let medicineSchedule = [];
+let breathIntervalId = null;
+let breathingActive = false;
+
+// FITNESS ARCHITECTURE REGISTERS
+let simulatedSteps = 0;
+let customWalkAlarms = [];
+let meditationActive = false;
+let meditationTimerId = null;
+let audioContextInstance = null;
+let soundLoopIntervalId = null;
+
+// ==========================================================================
+// FULLY TRANSLATED FOUR-WAY INTERFACE MATRIX DICTIONARY
+// ==========================================================================
+const uiDictionary = {
+    en: {
+        appName: "Merry", appTagline: "Your Health, Our Priority", welcomeGreet: "Good Morning! 👋", welcomeSub: "Take care of yourself today.", welcomeMotivate: "You are important!", notifTitle: "Notifications", notifItem: "💊 Double check your morning prescription schedules!",
+        menuMedTitle: "Medicine Reminder", menuMedDesc: "Set reminders and never miss a dose", menuRelaxTitle: "Relaxation Center", menuRelaxDesc: "Calm your mind, relax your body", menuGamesTitle: "Games Zone", menuGamesDesc: "Play 5 games with 50 levels each",
+        popMedHeader: "Active Alarms Pipeline", btnSaveMed: "Save Alarm Tracker", popRelaxHeader: "Core Relaxation Space", popGamesHeader: "Arcade Zone", popGamesBody: "System game modules are running smoothly. Select level inside matrix panels!",
+        popSettingsHeader: "Preference Configurations", lblLangSelect: "System Language", btnCloseSettings: "Close Preferences", breathReady: "Ready when you are!", breathIn: "Inhale Slowly... 🌬️", breathOut: "Exhale Slowly... 🍃", btnStartBreath: "Start Breathing Exercise", btnStopBreath: "Stop Exercise"
+    },
+    am: {
+        appName: "መሪ", appTagline: "ለጤናዎ ልዩ ትኩረት እንሰጣለን", welcomeGreet: "እንደምን አደሩ! 👋", welcomeSub: "ዛሬ እራስዎን በጥሩ ሁኔታ ይንከባከቡ።", welcomeMotivate: "እርስዎ ለእኛ ትልቅ ዋጋ አለዎት!", notifTitle: "ማሳወቂያዎች", notifItem: "💊 የጠዋት የመድኃኒት መርሃ ግብርዎን ደግመው ያረጋግጡ!",
+        menuMedTitle: "የመድኃኒት ማስታወሻ", menuMedDesc: "ማስታወሻዎችን ያዘጋጁ እና አንድም መጠን አያምልጥዎ", menuRelaxTitle: "የማረፊያ ማዕከል", menuRelaxDesc: "አእምሮዎን ያረጋጉ፣ አካልዎን ያዝናኑ", menuGamesTitle: "የጨዋታዎች ክልል", menuGamesDesc: "እያንዳንዳቸው 50 ደረጃዎች ያሏቸው 5 ጨዋታዎችን ይጫወቱ",
+        popMedHeader: "ንቁ የደወል መርሃ-ግብሮች", btnSaveMed: "ማስታወሻውን መዝግብ", popRelaxHeader: "የአዕምሮ ማረፊያ ቦታ", popGamesHeader: "የመዝናኛ አርኬድ", popGamesBody: "የስርዓቱ ጨዋታዎች በጥሩ ሁኔታ እየሰሩ ነው። ከውስጥ ደረጃ ይምረጡ!",
+        popSettingsHeader: "የስርዓት ምርጫዎች ማዋቀሪያ", lblLangSelect: "የስርዓቱ ቋንቋ", btnCloseSettings: "ምርጫዎችን ዝጋ", breathReady: "በፈለጉበት ጊዜ መጀመር ይችላሉ!", breathIn: "በቀስታ ወደ ውስጥ ይተንፍሱ... 🌬️", breathOut: "በቀስታ ወደ ውጭ ይተንፍሱ... 🍃", btnStartBreath: "የመተንፈስ እንቅስቃሴ ጀምር", btnStopBreath: "አቁም"
+    },
+    om: {
+        appName: "Merry", appTagline: "Fayyaan Keessan, Dhimma Keenya", welcomeGreet: "Ganamni Gaarii! 👋", welcomeSub: "Har'a of eeggannoodhaan of kunuunsa.", welcomeMotivate: "Ati nuif baay'ee barbaachisadha!", notifTitle: "Beeksisoota", notifItem: "💊 Sagantaa qoricha keessanii isa ganamaa lameen mirkaneessaa!",
+        menuMedTitle: "Yaadachiisa Qorichaa", menuMedDesc: "Yaadachiisa tolchi, qoricha tokkollee hin dabarsin", menuRelaxTitle: "Wiirtuu Boqonnaa", menuRelaxDesc: "Sammuu kee tasgabbeessi, qaama kee booqonsi", menuGamesTitle: "Iddoo Taphaa", menuGamesDesc: "Taphoota 5 sadarkaa 50 qaban taphadhu",
+        popMedHeader: "Siriidhaan Yaadachisoota Hojjatan", btnSaveMed: "Yaadachiisa Kaasi", popRelaxHeader: "Iddoo Boqonnaa Sammuu", popGamesHeader: "Iddoo Tapha Arkeedii", popGamesBody: "Taphonni sirnichaa guutummaatti hojjechaa jiru. Sadarkaa filadhu!",
+        popSettingsHeader: "Mijayoota Filannoo Sirnaa", lblLangSelect: "Afaan Sirnaa", btnCloseSettings: "Cufi", breathReady: "Yoo qophoofte qophiidha!", breathIn: "Suutaan gara keessatti afuuri... 🌬️", breathOut: "Suutaan gara alaatti afuuri... 🍃", btnStartBreath: "Shaakala Afuura Baafachuu Jalqabi", btnStopBreath: "Dhaabi"
+    },
+    ti: {
+        appName: "መሪ", appTagline: "ጥዕናኹም፣ ቀዳምነትና", welcomeGreet: "ከምይ ሓዲርኩም! 👋", welcomeSub: "ሎሚ ባዕልኹም ጽቡቕ ጌርኩም ተኸታተሉ", welcomeMotivate: "ንስኹም ንዓና ኣገዳሲ ኢኹም!", notifTitle: "መተሓሳሰቢታት", notifItem: "💊 ናይ ንግሆ መደብ ፈውሲኹም ድግስኩም አረጋግጹ!",
+        menuMedTitle: "መዘኻኸሪ ፈውሲ", menuMedDesc: "መዘኻኸሪታት ኣዳልዉ፣ ሓደ እኳ መጠን ከይሓልፈኩም", menuRelaxTitle: "ማእከል ዕረፍቲ", menuRelaxDesc: "ኣእምሮኹም ኣረጋግኡ፣ አካላትኩም ኣዘናግዑ", menuGamesTitle: "መአከቢ ጸወታታት", menuGamesDesc: "ነፍሲ ወከፎም 50 ደረጃታት ዘለዎም 5 ጸወታታት ተጻወቱ",
+        popMedHeader: "ንቁ መደባት ደወል", btnSaveMed: "ነቲ መዘኻኸሪ ዓቅቦ", popRelaxHeader: "ቦታ ዕረፍቲ ኣእምሮ", popGamesHeader: "መአከቢ ኣርኬድ ጸወታታት", popGamesBody: "ጸወታታት ስርዓት ብዝግባእ ይሰርሑ ኣለዉ። ካብ ውሽጢ ደረጃ ይምረጡ!",
+        popSettingsHeader: "ምድላዋት ምርጫ ስርዓት", lblLangSelect: "ቋንቋ ስርዓት", btnCloseSettings: "ምርጫታት ዕጸው", breathReady: "ክትጅምሩ ከለኹም ድሉው እዩ!", breathIn: "ቀስ ኢልኩም ናብ ውሽጢ ኣስተንፍሱ... 🌬️", breathOut: "ቀስ ኢልኩም ናብ ወጻኢ ኣስተንፍሱ... 🍃", btnStartBreath: "ምውስዋስ ምስትንፋስ ጀምር", btnStopBreath: "ኣቋርፅ"
+    }
+};
+
+// ==========================================================================
+// TRANSLATION ENGINE OVERRIDE CONTROLLER
+// ==========================================================================
+function changeAppLanguage(langKey) {
+    currentLanguage = langKey;
+    const dict = uiDictionary[currentLanguage];
+    
+    if(document.getElementById('txt-app-name')) document.getElementById('txt-app-name').innerText = dict.appName;
+    if(document.getElementById('txt-app-tagline')) document.getElementById('txt-app-tagline').innerText = dict.appTagline;
+    if(document.getElementById('txt-welcome-greet')) document.getElementById('txt-welcome-greet').innerText = dict.welcomeGreet;
+    if(document.getElementById('txt-welcome-sub')) document.getElementById('txt-welcome-sub').innerText = dict.welcomeSub;
+    if(document.getElementById('txt-welcome-motivate')) document.getElementById('txt-welcome-motivate').innerText = dict.welcomeMotivate;
+    if(document.getElementById('txt-notif-title')) document.getElementById('txt-notif-title').innerText = dict.notifTitle;
+    if(document.getElementById('txt-notif-item')) document.getElementById('txt-notif-item').innerText = dict.notifItem;
+
+    if(document.getElementById('menu-med-title')) document.getElementById('menu-med-title').innerText = dict.menuMedTitle;
+    if(document.getElementById('menu-med-desc')) document.getElementById('menu-med-desc').innerText = dict.menuMedDesc;
+    if(document.getElementById('menu-relax-title')) document.getElementById('menu-relax-title').innerText = dict.menuRelaxTitle;
+    if(document.getElementById('menu-relax-desc')) document.getElementById('menu-relax-desc').innerText = dict.menuRelaxDesc;
+    if(document.getElementById('menu-games-title')) document.getElementById('menu-games-title').innerText = dict.menuGamesTitle;
+    if(document.getElementById('menu-games-desc')) document.getElementById('menu-games-desc').innerText = dict.menuGamesDesc;
+
+    if(document.getElementById('pop-med-header')) document.getElementById('pop-med-header').innerText = dict.popMedHeader;
+    if(document.getElementById('btn-save-med')) document.getElementById('btn-save-med').innerText = dict.btnSaveMed;
+    if(document.getElementById('pop-relax-header')) document.getElementById('pop-relax-header').innerText = dict.popRelaxHeader;
+    if(document.getElementById('pop-games-header')) document.getElementById('pop-games-header').innerText = dict.popGamesHeader;
+    if(document.getElementById('pop-games-body')) document.getElementById('pop-games-body').innerText = dict.popGamesBody;
+    if(document.getElementById('pop-settings-header')) document.getElementById('pop-settings-header').innerText = dict.popSettingsHeader;
+    if(document.getElementById('lbl-lang-select')) document.getElementById('lbl-lang-select').innerText = dict.lblLangSelect;
+    if(document.getElementById('btn-close-settings')) document.getElementById('btn-close-settings').innerText = dict.btnCloseSettings;
+
+    const bubbleBtn = document.getElementById('breath-btn');
+    const bubbleTxt = document.getElementById('breath-text');
+    if (bubbleBtn && bubbleTxt) {
+        if (!breathingActive) {
+            bubbleTxt.innerText = dict.breathReady;
+            bubbleBtn.innerText = dict.btnStartBreath;
+        } else {
+            bubbleBtn.innerText = dict.btnStopBreath;
+        }
+    }
+}
+
+// ==========================================================================
+// MODAL CONTROLLER OVERLAYS
+// ==========================================================================
+function toggleSettings() { document.getElementById('settings-modal').classList.toggle('hidden'); }
+function toggleNotifications(e) { e.stopPropagation(); document.getElementById('notification-dropdown').classList.toggle('hidden'); }
+
+function openMedicineManager() { document.getElementById('medicine-modal').classList.remove('hidden'); }
+function closeMedicineManager() { document.getElementById('medicine-modal').classList.add('hidden'); }
+
+function openRelaxationCenter() { document.getElementById('relaxation-modal').classList.remove('hidden'); }
+function closeRelaxationCenter() { 
+    document.getElementById('relaxation-modal').classList.add('hidden'); 
+    if(breathingActive) toggleBreathingGuide(); 
+}
+
+function openGamesZone() { document.getElementById('games-modal').classList.remove('hidden'); }
+function closeGamesZone() { document.getElementById('games-modal').classList.add('hidden'); }
+
+function openSportManager() { document.getElementById('sport-modal').classList.remove('hidden'); }
+function closeSportManager() { 
+    document.getElementById('sport-modal').classList.add('hidden'); 
+    if(meditationActive) toggleMeditationSession(); 
+}
+
+// ==========================================================================
+// FITNESS CORE & AUDIO ENGINE ROUTINES
+// ==========================================================================
+function triggerSportAnimation(workoutName, emojiIcon) {
+    const screen = document.getElementById('sport-animation-screen');
+    const label = document.getElementById('sport-instruction-text');
+    const avatar = document.getElementById('avatar-sprite');
+    
+    avatar.innerText = emojiIcon;
+    label.innerText = `Active Routine: Performing ${workoutName}! Feel the energy.`;
+    
+    screen.classList.remove('active-animation-pulse');
+    void screen.offsetWidth; 
+    screen.classList.add('active-animation-pulse');
+    
+    playSystemSynthesizerTone(440, "sine", 0.1);
+}
+
+function incrementStepTracker(amount) {
+    simulatedSteps += amount;
+    document.getElementById('lbl-step-count').innerText = simulatedSteps.toLocaleString();
+    playSystemSynthesizerTone(587.33, "triangle", 0.05);
+}
+
+function resetStepTracker() {
+    simulatedSteps = 0;
+    document.getElementById('lbl-step-count').innerText = "0";
+}
+
+function saveWalkingAlarmPipeline() {
+    const timeVal = document.getElementById('walk-alarm-time').value;
+    const dayCheckboxes = document.querySelectorAll('.walk-day-select:checked');
+    let selectedDays = [];
+    dayCheckboxes.forEach(cb => selectedDays.push(cb.value));
+    
+    if(selectedDays.length === 0) {
+        alert("Please select at least one day for your evening walk routine!");
+        return;
+    }
+
+    customWalkAlarms.push({ time: timeVal, days: selectedDays, id: Date.now() });
+    
+    const container = document.getElementById('walk-schedule-output');
+    container.innerHTML = "";
+    customWalkAlarms.forEach(alarm => {
+        const item = document.createElement('div');
+        item.className = "med-schedule-item";
+        item.innerHTML = `<strong>🌆 Walk Tracker</strong> <span>⏰ ${alarm.time} (${alarm.days.join(', ')})</span>`;
+        container.appendChild(item);
+    });
+    
+    playSystemSynthesizerTone(329.63, "sine", 0.2);
+}
+
+function playSystemSynthesizerTone(frequency, type, duration) {
+    try {
+        if (!audioContextInstance) audioContextInstance = new (window.AudioContext || window.webkitAudioContext)();
+        let osc = audioContextInstance.createOscillator();
+        let gain = audioContextInstance.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(frequency, audioContextInstance.currentTime);
+        gain.gain.setValueAtTime(0.15, audioContextInstance.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContextInstance.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioContextInstance.destination);
+        osc.start();
+        osc.stop(audioContextInstance.currentTime + duration);
+    } catch (e) { console.log("Audio pipeline awaiting initialization trigger."); }
+}
+
+function toggleMeditationSession() {
+    meditationActive = !meditationActive;
+    const btn = document.getElementById('btn-meditation-toggle');
+    const status = document.getElementById('lbl-meditation-status');
+    const sphere = document.getElementById('meditation-sphere-node');
+    const trackSelection = document.getElementById('meditation-sound-track').value;
+
+    if(meditationActive) {
+        btn.innerText = "Halt Zen Meditation Session";
+        btn.style.backgroundColor = "#ef4444";
+        status.innerText = "Deep meditation active. Listen closely to the smooth audio channel...";
+        sphere.classList.add('spinning-meditation-sphere');
+        
+        soundLoopIntervalId = setInterval(() => {
+            if(!meditationActive) return;
+            if(trackSelection === "ocean") { playSystemSynthesizerTone(110, "sine", 2.5); }
+            else if (trackSelection === "forest") { playSystemSynthesizerTone(880, "triangle", 0.3); }
+            else { playSystemSynthesizerTone(196, "sine", 3.0); }
+        }, 4000);
+
+        meditationTimerId = setTimeout(() => {
+            status.innerText = "🧘 Session Complete! Awakening cycle triggered.";
+            playSystemSynthesizerTone(523.25, "sine", 1.5);
+            toggleMeditationSession(); 
+        }, parseInt(document.getElementById('meditation-duration').value) * 60 * 1000);
+    } else {
+        clearInterval(soundLoopIntervalId);
+        clearTimeout(meditationTimerId);
+        btn.innerText = "Begin Zen Meditation";
+        btn.style.backgroundColor = "#10b981";
+        status.innerText = "Mindful awareness mode initialized.";
+        sphere.classList.remove('spinning-meditation-sphere');
+    }
+}
+
+// ==========================================================================
+// TRADITIONAL APP DEEP RESPIRATION ELEMENTS
+// ==========================================================================
+function toggleBreathingGuide() {
+    const bubble = document.getElementById('breathing-bubble');
+    const label = document.getElementById('breath-text');
+    const btn = document.getElementById('breath-btn');
+    const dict = uiDictionary[currentLanguage];
+    breathingActive = !breathingActive;
+
+    if (breathingActive) {
+        btn.innerText = dict.btnStopBreath;
+        btn.style.background = "#ef4444";
+        let cycle = 0;
+        function step() {
+            if (!breathingActive) return;
+            if (cycle % 2 === 0) {
+                bubble.classList.add('inhale'); label.innerText = dict.breathIn;
+            } else {
+                bubble.classList.remove('inhale'); label.innerText = dict.breathOut;
+            }
+            cycle++;
+        }
+        step(); breathIntervalId = setInterval(step, 4000);
+    } else {
+        clearInterval(breathIntervalId); 
+        bubble.classList.remove('inhale');
+        label.innerText = dict.breathReady; 
+        btn.innerText = dict.btnStartBreath; 
+        btn.style.background = "#2563eb";
+    }
+}
+
+function addNewMedicine() {
+    const name = document.getElementById('med-name').value.trim();
+    const time = document.getElementById('med-alarm-time').value;
+    if(!name || !time) return;
+    
+    const container = document.getElementById('active-med-list');
+    const row = document.createElement('div');
+    row.className = "med-schedule-item";
+    row.innerHTML = `<strong>💊 ${name}</strong> <span class="med-item-time">⏰ ${time}</span>`;
+    container.appendChild(row);
+    
+    document.getElementById('med-name').value = "";
+    document.getElementById('med-alarm-time').value = "";
+}
