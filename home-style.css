@@ -21,7 +21,7 @@ body {
 .standard-margin {
     margin: 0 auto;
     width: 100%;
-    max-width: 1400px; /* Expands to full screen scale on large monitors */
+    max-width: 1400px;
     padding: 24px;
 }
 
@@ -74,7 +74,7 @@ body {
 /* BASE GRID MATRIX CONTAINER */
 .features-grid { 
     display: grid; 
-    grid-template-columns: 1fr; /* Default to linear stack layout */
+    grid-template-columns: 1fr;
     gap: 20px; 
 }
 
@@ -177,10 +177,9 @@ body {
 .med-item-time { background: #eff6ff; color: #2563eb; font-weight: bold; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; }
 
 /* ==========================================================================
-   🖥️ MONITOR & PC MULTI-COLUMN DESIGN ENGINE overrides
+   🖥️ MONITOR & PC MULTI-COLUMN DESIGN ENGINE
    ========================================================================== */
 @media (min-width: 768px) {
-    /* Splitting options into 2 columns on medium screens/tablets */
     .features-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 24px;
@@ -188,9 +187,8 @@ body {
 }
 
 @media (min-width: 1200px) {
-    /* full-screen split configurations on high-resolution computer configurations */
     .features-grid {
-        grid-template-columns: repeat(4, 1fr); /* Spans across 4 clean desktop columns */
+        grid-template-columns: repeat(3, 1fr); /* Accommodates all 5 cards fluidly across columns */
         gap: 24px;
     }
     .hero-section {
@@ -207,6 +205,6 @@ body {
     .standard-margin { padding: 16px; }
     .hero-section { padding: 20px; border-radius: 20px; }
     .welcome-card { flex-direction: column; text-align: center; gap: 15px; }
-    .sports-directory-grid { grid-template-columns: repeat(2, 1fr); } /* 2 blocks per mobile rows */
+    .sports-directory-grid { grid-template-columns: repeat(2, 1fr); }
     .step-dashboard-row { flex-direction: column; gap: 20px; }
 }
