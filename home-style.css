@@ -245,3 +245,8 @@ input:focus, select:focus {
     border-radius: 10px;
     font-weight: bold;
 }
+.standard-margin {
+    margin: 0 auto !important;
+    max-width: 1400px; 
+    padding: 30px;
+}
