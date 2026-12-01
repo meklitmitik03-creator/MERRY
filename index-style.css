@@ -1,203 +1,535 @@
+/* ==========================================================================
+   1. UNIVERSAL RESET & UNIFIED SYSTEM FONT STACK (PERFECT PC & MOBILE)
+   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
-/* RESPONSIVE FULL CONTAINER WRAPPER */
 body {
-    background-color: #f1f5f9;
+    background-color: #f8fafc;
     color: #1e293b;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    width: 100vw;
-    padding: 20px;
-    overflow-x: hidden;
     transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
 }
 
-.auth-container {
-    width: 100%;
-    max-width: 460px;
+.standard-margin {
+    margin: 0 auto !important;
+    max-width: 1400px; 
+    padding: 30px;
+}
+
+.app-container {
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. TOP HERO SECTION & PROFILE CARDS
+   ========================================================================== */
+.hero-section {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    padding: 35px 40px;
+    border-radius: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+}
+
+.app-header {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    transition: max-width 0.3s ease;
+    margin-bottom: 30px;
 }
 
-.auth-card {
+.header-title h1 { 
+    font-size: 2.2rem; 
+    font-weight: 800; 
+    letter-spacing: -0.5px; 
+}
+
+.header-title p { 
+    font-size: 1rem; 
+    opacity: 0.8; 
+}
+
+.header-icons { 
+    display: flex; 
+    gap: 20px; 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+}
+
+.icon-badge { 
+    position: relative; 
+}
+
+.badge { 
+    position: absolute; 
+    top: -5px; 
+    right: -5px; 
+    background: #ef4444; 
+    color: white; 
+    font-size: 0.7rem; 
+    padding: 2px 6px; 
+    border-radius: 10px; 
+}
+
+.welcome-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px 35px;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+}
+
+.welcome-text h2 { font-size: 1.8rem; margin-bottom: 6px; }
+.welcome-text p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 8px; }
+.welcome-text strong { font-weight: 700; font-size: 1.1rem; }
+
+.heart-avatar { 
+    font-size: 3rem; 
+    background: white; 
+    width: 75px; 
+    height: 75px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    border-radius: 50%; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+
+/* ==========================================================================
+   3. PC DASHBOARD GRID LAYOUT (TILES SPREAD SIDE-BY-SIDE)
+   ========================================================================== */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+}
+
+.grid-card {
     background: white;
-    padding: 35px 30px;
-    border-radius: 28px;
-    width: 100%;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
-    border: 1px solid #e2e8f0;
-}
-
-.auth-header {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.app-logo {
-    width: 65px;
-    height: 65px;
-    background: #eff6ff;
+    padding: 24px;
     border-radius: 20px;
-    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-height: 110px;
+}
+
+.grid-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 0 auto 12px;
-    box-shadow: 0 4px 12px rgba(59,130,246,0.1);
+    font-size: 1.6rem;
+    flex-shrink: 0;
 }
 
-.auth-header h1 { font-size: 2rem; font-weight: 800; color: #1e293b; }
-.auth-header p { font-size: 1.1rem; color: #64748b; margin-top: 4px; font-weight: 600; }
+.icon-purple { background: #f3e8ff; color: #a855f7; }
+.icon-green { background: #dcfce7; color: #22c55e; }
+.icon-yellow { background: #fef9c3; color: #eab308; }
+.icon-orange { background: #ffedd5; color: #f97316; }
+.icon-pink { background: #fce7f3; color: #ec4899; }
 
-.auth-tabs {
+.card-info { flex: 1; }
+.card-info h3 { font-size: 1.15rem; color: #1e293b; font-weight: 700; margin-bottom: 4px; }
+.card-info p { font-size: 0.9rem; color: #64748b; line-height: 1.4; }
+.arrow { font-size: 1.6rem; color: #cbd5e1; }
+
+/* ==========================================================================
+   4. MODALS OVERLAY STRUCTURAL CANVAS
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000; opacity: 1; transition: opacity 0.2s;
+}
+.modal-overlay.hidden { display: none !important; opacity: 0; }
+
+.modal-content {
+    background: white; width: 90%; max-width: 550px;
+    border-radius: 24px; padding: 28px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h3 { font-size: 1.35rem; font-weight: 800; color: #0f172a; }
+.close-btn { font-size: 1.6rem; color: #94a3b8; cursor: pointer; }
+
+/* ==========================================================================
+   5. SETTINGS FORM ROW STYLING ELEMENTS
+   ========================================================================== */
+.settings-group { background: #f8fafc; padding: 18px; border-radius: 16px; margin-bottom: 15px; }
+.settings-group h4 { font-size: 0.9rem; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; font-weight: 700; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.setting-row:last-child { margin-bottom: 0; }
+.setting-row label { font-size: 0.95rem; font-weight: 500; color: #334155; }
+
+.setting-row input[type="text"], 
+.setting-row input[type="time"], 
+.setting-row select {
+    padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 10px; outline: none; background: white; font-size: 0.9rem; width: 55%;
+}
+
+.add-med-btn {
+    width: 100%; background: #2563eb; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; font-size: 0.95rem; cursor: pointer; margin-top: 5px;
+}
+.med-list-container { display: flex; flex-direction: column; gap: 10px; }
+.med-schedule-item { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+.med-item-time { background: #eff6ff; color: #2563eb; font-weight: bold; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; }
+.delete-med-btn { background: none; border: none; color: #ef4444; font-size: 1.1rem; cursor: pointer; }
+
+/* ==========================================================================
+   6. RELAXATION CENTER CORE OBJECT VISUALS
+   ========================================================================== */
+.center-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.breathing-subtitle { font-size: 0.95rem; margin-bottom: 10px; color: #475569; }
+.breathing-circle-wrapper { width: 150px; height: 150px; display: flex; justify-content: center; align-items: center; margin: 15px 0; }
+.breathing-circle { width: 70px; height: 70px; background: radial-gradient(circle, #4ade80 0%, #22c55e 100%); border-radius: 50%; transition: width 4s ease-in-out, height 4s ease-in-out; }
+.breathing-circle.inhale { width: 140px; height: 140px; box-shadow: 0 0 30px rgba(34, 197, 94, 0.6); }
+.sound-control-toggle-btn { background: #16a34a; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+
+/* ==========================================================================
+   7. MERRY GAMES CENTER VIEWPORT LAYOUTS
+   ========================================================================== */
+.games-manager-content { max-width: 650px !important; height: 85vh !important; }
+.games-menu-list { display: flex; flex-direction: column; gap: 12px; }
+.game-menu-item { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 14px; cursor: pointer; }
+.game-item-emoji { font-size: 1.8rem; }
+.game-item-info { flex: 1; text-align: left; }
+.game-item-info h5 { font-size: 1rem; font-weight: bold; color: #1e293b; }
+.game-item-info p { font-size: 0.82rem; color: #64748b; }
+
+.play-small-btn { background: #ca8a04; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-weight: bold; font-size: 0.85rem; cursor: pointer; margin-left: auto; }
+.active-game-viewport { display: flex; flex-direction: column; }
+.back-to-games-btn { background: #64748b; color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+.game-sandbox-stage { background: #f8fafc; border-radius: 14px; min-height: 260px; padding: 20px; display: flex; justify-content: center; align-items: center; border: 2px dashed #e2e8f0; width:100%; }
+
+/* ==========================================================================
+   8. ACTIVE LEVEL SANDBOX CORE CODE STYLES (FIVE APPS EXECUTABLES)
+   ========================================================================== */
+.memory-game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 280px; width:100%; }
+.memory-card { height: 60px; background: #2563eb; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; color: transparent; cursor: pointer; user-select: none; }
+.memory-card.flipped { background: white; color: #1e293b; border: 2px solid #2563eb; }
+.memory-card.matched { background: #dcfce7; color: #16a34a; border: 2px solid #16a34a; cursor: default; }
+
+.balloon-stage { position: relative; width: 100%; height: 220px; overflow: hidden; background: #e0f2fe; border-radius: 10px; }
+.game-balloon { position: absolute; bottom: 30px; width: 45px; height: 55px; background: #f43f5e; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; color: white; font-size: 0.85rem; user-select: none; box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1); }
+
+.math-card { background: white; border: 2px solid #cbd5e1; border-radius: 12px; padding: 20px; text-align: center; width: 100%; max-width: 240px; }
+.math-question { font-size: 1.8rem; font-weight: bold; margin-bottom: 12px; color: #0f172a; }
+.math-input { width: 90px; padding: 6px; font-size: 1.2rem; text-align: center; border-radius: 8px; border: 2px solid #cbd5e1; outline: none; margin-bottom: 12px; }
+
+.reflex-target-btn { width: 110px; height: 110px; border-radius: 50%; background: #ef4444; color: white; font-weight: bold; border: none; cursor: pointer; font-size: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15); outline: none; transition: background 0.1s; }
+.reflex-target-btn.active-green { background: #22c55e; }
+
+.wordle-box-container { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.wordle-clue { font-size: 0.85rem; color: #475569; font-style: italic; text-align: center; }
+.wordle-row { display: flex; gap: 5px; margin-bottom: 5px; }
+.wordle-letter { width: 38px; height: 38px; border: 2px solid #cbd5e1; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; font-weight: bold; text-transform: uppercase; background: white; color: #0f172a; }
+.wordle-input-field { width: 140px; padding: 6px; text-align: center; text-transform: uppercase; font-weight: bold; letter-spacing: 2px; border-radius: 6px; border: 1px solid #cbd5e1; outline: none; }
+
+/* ==========================================================================
+   9. FLOATING AI COMPANION CONTAINER DEPLOYMENTS
+   ========================================================================== */
+.ai-floating-wrapper { position: fixed; bottom: 25px; right: 25px; z-index: 999; display: flex; flex-direction: column; align-items: flex-end; }
+.ai-floating-btn { width: 60px; height: 60px; background: #2563eb; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.8rem; cursor: pointer; box-shadow: 0 4px 15px rgba(37,99,235,0.4); }
+.ai-chat-window { width: 310px; background: white; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid #e2e8f0; margin-bottom: 12px; display: flex; flex-direction: column; overflow: hidden; }
+.ai-chat-header { background: #2563eb; color: white; padding: 12px; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.ai-status-dot { font-size: 1.2rem; }
+.ai-chat-header h4 { font-weight: bold; }
+.ai-chat-header p { font-size: 0.75rem; opacity: 0.8; }
+.close-chat { margin-left: auto; cursor: pointer; font-size: 1.2rem; }
+.ai-chat-messages { padding: 14px; height: 180px; overflow-y: auto; font-size: 0.85rem; background: #f8fafc; display: flex; flex-direction: column; gap: 8px; }
+.msg { padding: 8px 12px; border-radius: 10px; background: #e2e8f0; width: fit-content; max-width: 85%; line-height: 1.4; }
+.ai-msg { background: #dbeafe; color: #1e40af; }
+.ai-chat-input-area { display: flex; padding: 8px; border-top: 1px solid #e2e8f0; background: white; }
+.ai-chat-input-area input { flex: 1; border: none; padding: 6px; outline: none; font-size: 0.85rem; }
+.ai-chat-input-area button { background: #2563eb; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+
+/* ==========================================================================
+   10. SYSTEM NOTIFICATIONS ENGINE DROPDOWN OVERLAYS
+   ========================================================================== */
+.dropdown-box { position: absolute; top: 70px; right: 30px; background: white; border: 1px solid #cbd5e1; border-radius: 12px; width: 280px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 101; font-size: 0.85rem; }
+.dropdown-header { display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 6px; font-weight: bold; color: #0f172a; }
+.dropdown-header button { background: none; border: none; color: #2563eb; cursor: pointer; font-weight: bold; }
+.dropdown-item { padding: 6px; border-radius: 6px; line-height: 1.3; color: #475569; }
+.active-item { background: #eff6ff; color: #1e40af; }
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   11. MEDICAL & ALARM OVERLAY WINDOW SETUP (SYSTEM ALARMS)
+   ========================================================================== */
+.alarm-style .urgent-card { text-align: center; border: 3px solid #ef4444; background: #fff5f5; max-width: 420px; animation: urgent-pulse 2s infinite alternate; }
+.alarm-style h2 { font-size: 1.4rem; font-weight: 800; color: #991b1b; margin-bottom: 5px; }
+.alarm-style h3 { font-size: 1.1rem; color: #1e293b; margin-bottom: 4px; }
+.alarm-style p { font-size: 0.85rem; color: #64748b; }
+
+.alarm-animation-icon { 
+    font-size: 3.5rem; 
+    animation: alarm-wobble 0.5s infinite linear; 
+    margin-bottom: 10px; 
+    display: inline-block; 
+    filter: drop-shadow(0 4px 6px rgba(239, 68, 68, 0.3));
+}
+
+.alarm-action-buttons { display: flex; gap: 10px; margin-top: 15px; width: 100%; }
+.take-med-btn { flex: 1; background: #22c55e; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+.snooze-med-btn { flex: 1; background: #64748b; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+.save-settings-btn { width: 100%; background: #475569; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 0.95rem; margin-top: 5px; }
+
+/* Audio Waves Indicator Elements */
+.audio-visual-wave {
     display: flex;
-    background: #f1f5f9;
-    padding: 6px;
-    border-radius: 14px;
-    margin-bottom: 24px;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 12px 0;
+    height: 30px;
+}
+.audio-bar {
+    width: 4px;
+    height: 10px;
+    background: #ef4444;
+    border-radius: 2px;
+    animation: bar-bounce 0.6s infinite alternate ease-in-out;
+}
+.audio-bar:nth-child(2) { animation-delay: 0.15s; background: #f43f5e; }
+.audio-bar:nth-child(3) { animation-delay: 0.3s; background: #3b82f6; }
+.audio-bar:nth-child(4) { animation-delay: 0.45s; background: #10b981; }
+
+/* ==========================================================================
+   12. INTERACTIVE MEDITATION EXERCISES & SOUND CONTROLS
+   ========================================================================== */
+.meditation-box-wrapper {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 15px;
 }
 
-.tab-btn {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 12px 10px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #64748b;
-    cursor: pointer;
+.meditation-timer-display {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #16a34a;
+    font-family: monospace;
+    margin: 10px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sound-track-selector {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.ambient-btn {
+    background: white;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
     border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     transition: all 0.2s;
 }
 
-.tab-btn.active {
-    background: white;
-    color: #1e293b;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+.ambient-btn.playing {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #15803d;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.2);
 }
-
-.auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-.auth-form.hidden { display: none !important; }
-
-.input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-.input-group label { font-size: 0.88rem; font-weight: 700; color: #475569; }
-.input-group input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    outline: none;
-    font-size: 0.95rem;
-}
-.input-group input:focus { border-color: #3b82f6; }
-
-.password-wrapper { position: relative; width: 100%; }
-.toggle-password {
-    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
-    cursor: pointer; user-select: none; z-index: 10;
-}
-
-.checkbox-row { margin: 4px 0; }
-.custom-checkbox { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: #475569; cursor: pointer; }
-
-.role-selector-box { display: flex; gap: 12px; margin-top: 4px; }
-.role-card { flex: 1; cursor: pointer; }
-.role-card input { display: none; }
-.role-design {
-    background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; text-align: center;
-    border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #475569; transition: all 0.2s;
-}
-.role-card input:checked + .role-design {
-    background: #f0fdf4; border-color: #22c55e; color: #166534;
-}
-
-.auth-main-btn {
-    width: 100%; border: none; padding: 14px; border-radius: 12px;
-    font-size: 1rem; font-weight: 700; color: white; cursor: pointer;
-}
-.btn-blue { background: #2563eb; }
-.btn-green { background: #10b981; }
-
-.divider { border: 0; height: 1px; background: #e2e8f0; margin: 24px 0; }
-
-.quick-access-zone { display: flex; flex-direction: column; gap: 12px; }
-.quick-btn {
-    width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; padding: 11px;
-    border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #475569; cursor: pointer;
-}
-.btn-guest { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
-
-.utility-row { display: flex; gap: 12px; }
-.utility-dropdown {
-    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-}
-.utility-dropdown.hidden { display: none !important; }
-.utility-dropdown button {
-    background: white; border: 1px solid #e2e8f0; padding: 8px; border-radius: 8px; font-weight: 600; cursor: pointer;
-}
-
-/* HIGH-ACCESSIBILITY ROUTINES */
-.accessibility-large-text * { font-size: 112% !important; }
-.accessibility-dark-mode { background-color: #0f172a !important; color: #f8fafc !important; }
-.accessibility-dark-mode .auth-card { background: #1e293b !important; border-color: #334155 !important; }
-.accessibility-dark-mode .auth-header h1, .accessibility-dark-mode .input-group label { color: white !important; }
-.accessibility-dark-mode .auth-tabs { background: #334155 !important; }
-.accessibility-dark-mode .tab-btn.active { background: #1e293b !important; color: white !important; }
-.accessibility-dark-mode input { background: #334155 !important; border-color: #475569 !important; color: white !important; }
-.accessibility-dark-mode .role-design, .accessibility-dark-mode .quick-btn { background: #334155 !important; border-color: #475569 !important; color: #cbd5e1 !important; }
 
 /* ==========================================================================
-   📱 RESPONSIVE ADAPTATIONS: SMARTPHONE VS FULL-SCREEN PC ENGINE
+   13. EXERCISE ANIMATION GUIDES (WALKTHROUGH POPUPS)
    ========================================================================== */
-
-/* PC DESIGN PROFILES (WIDESCREENS) */
-@media (min-width: 1024px) {
-    body {
-        background-color: #f8fafc;
-        padding: 0;
-    }
-    .auth-container {
-        max-width: 100vw;
-        width: 100vw;
-        height: 100vh;
-    }
-    .auth-card {
-        max-width: 500px;
-        border-radius: 32px;
-        padding: 45px 40px;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
-    }
+.exercise-guide-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
 }
 
-/* SMARTPHONE INTERFACES (MOBILE) */
-@media (max-width: 480px) {
-    body {
-        padding: 10px;
-        align-items: flex-end; /* Snaps beautifully to the mobile bottom view */
-    }
-    .auth-card {
-        padding: 24px 20px;
-        border-radius: 24px;
-    }
-    .utility-dropdown {
-        grid-template-columns: 1fr; /* Stack options neatly vertically */
+.guide-illustration-box {
+    width: 100%;
+    max-width: 320px;
+    height: 200px;
+    background: #f1f5f9;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #e2e8f0;
+}
+
+/* Vector Avatar Performing Active Node Workouts */
+.avatar-body {
+    width: 50px;
+    height: 80px;
+    background: #3b82f6;
+    border-radius: 25px;
+    position: relative;
+    transform-origin: bottom center;
+}
+
+.avatar-head {
+    width: 34px;
+    height: 34px;
+    background: #fed7aa;
+    border-radius: 50%;
+    position: absolute;
+    top: -40px;
+    left: 8px;
+}
+
+/* Dynamic Animation Presets Configured per Exercise Mode Block */
+.guide-illustration-box[data-exercise="squat"] .avatar-body {
+    animation: guide-squat-anim 3s infinite ease-in-out;
+}
+
+.guide-illustration-box[data-exercise="stretch"] .avatar-body {
+    animation: guide-stretch-anim 4s infinite ease-in-out;
+}
+
+.guide-illustration-box[data-exercise="breathing"] .avatar-body {
+    animation: guide-breathe-anim 5s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   14. SYSTEM SPECIFIC NODES: MOOD LOG & TRANSITIONS
+   ========================================================================== */
+.mood-node {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mood-node:hover {
+    transform: scale(1.25);
+}
+
+.mood-node:active {
+    transform: scale(1.25);
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   15. SYSTEM KEYFRAME ARRAYS (ANIMATIONS DRIVERS)
+   ========================================================================== */
+@keyframes alarm-wobble {
+    0% { transform: rotate(0deg) scale(1); }
+    15% { transform: rotate(-12deg) scale(1.08); }
+    30% { transform: rotate(10deg) scale(1.08); }
+    45% { transform: rotate(-10deg) scale(1.08); }
+    60% { transform: rotate(8deg) scale(1.08); }
+    75% { transform: rotate(-8deg) scale(1.08); }
+    90% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes urgent-pulse {
+    from { box-shadow: 0 0 0px rgba(239, 68, 68, 0); border-color: #ef4444; }
+    to { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); border-color: #b91c1c; }
+}
+
+@keyframes bar-bounce {
+    from { height: 6px; }
+    to { height: 26px; }
+}
+
+@keyframes guide-squat-anim {
+    0%, 100% { transform: scaleY(1) translateY(0); }
+    50% { transform: scaleY(0.65) translateY(24px); background: #1d4ed8; }
+}
+
+@keyframes guide-stretch-anim {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+}
+
+@keyframes guide-breathe-anim {
+    0%, 100% { transform: scale(0.9); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; background: #10b981; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   16. DARK THEME CONTRAST STYLES TRANSITION MATRICES
+   ========================================================================== */
+.dark-theme { background-color: #0f172a; color: #f1f5f9; }
+.dark-theme .grid-card, 
+.dark-theme .modal-content, 
+.dark-theme .med-schedule-item, 
+.dark-theme .math-card, 
+.dark-theme .wordle-letter,
+.dark-theme .ambient-btn { 
+    background-color: #1e293b; 
+    border-color: #334155; 
+    color: #f1f5f9;
+}
+
+.dark-theme .card-info h3, 
+.dark-theme .modal-header h3, 
+.dark-theme .setting-row label, 
+.dark-theme .med-item-details h5, 
+.dark-theme .game-item-info h5, 
+.dark-theme .math-question,
+.dark-theme .wordle-letter { 
+    color: white; 
+}
+
+.dark-theme .settings-group, 
+.dark-theme .game-sandbox-stage, 
+.dark-theme .ai-chat-messages,
+.dark-theme .dropdown-box,
+.dark-theme .dropdown-header,
+.dark-theme .guide-illustration-box,
+.dark-theme .meditation-box-wrapper { 
+    background-color: #0f172a; 
+    border-color: #334155; 
+}
+
+.dark-theme .dropdown-header { color: white; }
+.dark-theme .game-menu-item { background-color: #1e293b; border-color: #334155; }
+.dark-theme .game-item-info p { color: #94a3b8; }
+.dark-theme .wordle-letter.correct-position { border-color: #3b82f6; box-shadow: 0 0 8px rgba(59, 130, 246, 0.5); }
+
+/* ==========================================================================
+   17. MOBILE LAYOUT OVERRIDES (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .standard-margin {
+        padding: 15px;
     }
 }
