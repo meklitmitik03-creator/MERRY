@@ -3,438 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Dashboard</title>
-    <link rel="stylesheet" href="home-style.css">
+    <title>FocusSync Hub - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <div class="app-container standard-margin" id="app-container">
-        <div class="hero-section">
-            <header class="app-header">
+    <div class="app-container standard-margin">
+        
+        <header class="hero-section">
+            <div class="app-header">
                 <div class="header-title">
-                    <h1>Merry</h1>
-                    <p>Your Health, Our Priority</p>
+                    <h1>FocusSync Hub</h1>
+                    <p>Your personalized focus, wellness, and mental sanctuary.</p>
                 </div>
                 <div class="header-icons">
-                    <div class="icon-badge" onclick="toggleNotifications(event)">🔔<span class="badge" id="notif-badge">2</span></div>
-                    <div class="icon-setting" onclick="toggleSettings()">⚙️</div>
+                    <div class="icon-badge" id="noti-bell-btn">
+                        🔔<span class="badge" id="noti-count">2</span>
+                    </div>
+                    <div id="theme-toggle-btn">🌙</div>
                 </div>
-            </header>
+            </div>
 
             <div class="welcome-card">
-                <div class="welcome-text" style="width: 75%;">
-                    <h2>Good Morning! 👋</h2>
-                    <p id="daily-motivation-quote" style="font-style: italic; font-size: 0.95rem; line-height: 1.4; margin: 5px 0 10px 0; color: #e0f2fe;">
-                        "Loading your daily spark..."
-                    </p>
-                    <strong>You are important!</strong>
+                <div class="welcome-text">
+                    <h2>Welcome back, Champ!</h2>
+                    <p>Consistency is key. Your scheduled task streak: <strong>5 Days</strong></p>
                 </div>
-                <div class="welcome-graphic">
-                    <div class="heart-avatar">💙</div>
-                </div>
+                <div class="heart-avatar">❤️</div>
             </div>
+        </header>
+
+        <div class="dropdown-box hidden" id="notification-dropdown">
+            <div class="dropdown-header">
+                <span>Alerts</span>
+                <button id="clear-noti-btn">Clear All</button>
+            </div>
+            <div class="dropdown-item active-item">💊 Medicine Reminder: Vitamin D3 due now!</div>
+            <div class="dropdown-item">🖥️ Work Break: Time to stretch and rest eyes.</div>
         </div>
 
-        <div class="main-content">
-            <div class="features-grid">
-                <div class="grid-card" onclick="openMedicineManager()">
-                    <div class="card-icon icon-purple">💊</div>
-                    <div class="card-info">
-                        <h3>Medicine Reminder</h3>
-                        <p>Set reminders and never miss a dose</p>
-                    </div>
-                    <span class="arrow">›</span>
+        <main class="features-grid">
+            <div class="grid-card" onclick="openModal('meditation-modal')">
+                <div class="card-icon icon-green">🧘</div>
+                <div class="card-info">
+                    <h3>Relaxation & Meditation</h3>
+                    <p>Calm your nerves with guides, multi-track audio nodes, and rhythmic box breathing loops.</p>
                 </div>
-
-                <div class="grid-card" onclick="openRelaxationCenter()">
-                    <div class="card-icon icon-green">🧘‍♂️</div>
-                    <div class="card-info">
-                        <h3>Relaxation Center</h3>
-                        <p>Calm your mind, relax your body</p>
-                    </div>
-                    <span class="arrow">›</span>
-                </div>
-
-                <div class="grid-card" onclick="openGamesZone()">
-                    <div class="card-icon icon-yellow">🎮</div>
-                    <div class="card-info">
-                        <h3>Games Zone</h3>
-                        <p>Play 5 games with 50 levels each</p>
-                    </div>
-                    <span class="arrow">›</span>
-                </div>
-
-                <div class="grid-card" onclick="openExerciseTracker()">
-                    <div class="card-icon icon-orange">🏃‍♂️</div>
-                    <div class="card-info">
-                        <h3>Exercise Tracker</h3>
-                        <p>Track steps, workouts, and stretching</p>
-                    </div>
-                    <span class="arrow">›</span>
-                </div>
-
-                <div class="grid-card" onclick="openMoodTracker()">
-                    <div class="card-icon icon-pink">😊</div>
-                    <div class="card-info">
-                        <h3>Mood Tracker</h3>
-                        <p>Check in with your feelings today</p>
-                    </div>
-                    <span class="arrow">›</span>
-                </div>
-
-                <div class="grid-card" onclick="openScheduleCompanion()">
-                    <div class="card-icon icon-purple" style="background:#e0f2fe; color:#0284c7;">📅</div>
-                    <div class="card-info">
-                        <h3>Daily Schedule & Calendar</h3>
-                        <p>Hydration logs, meals, tasks, and custom events</p>
-                    </div>
-                    <span class="arrow">›</span>
-                </div>
+                <span class="arrow">→</span>
             </div>
-        </div>
-    </div>
 
-    <div id="medicine-modal" class="modal-overlay hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>💊 Schedule Medicine Alarms</h3>
-                <span class="close-btn" onclick="closeMedicineManager()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="settings-group">
-                    <h4>Add New Prescription</h4>
-                    <div class="setting-row">
-                        <label>Medicine Name</label>
-                        <input type="text" id="med-name" placeholder="e.g., Vitamin C">
-                    </div>
-                    <div class="setting-row">
-                        <label>Medicine Type</label>
-                        <select id="med-type">
-                            <option value="💊 Pill">💊 Pill</option>
-                            <option value="🧪 Syrup">🧪 Syrup</option>
-                            <option value="💉 Injection">💉 Injection</option>
-                        </select>
-                    </div>
-                    <div class="setting-row">
-                        <label>Dosage</label>
-                        <input type="text" id="med-dose" placeholder="e.g., 1 tablet">
-                    </div>
-                    <div class="setting-row">
-                        <label>Frequency</label>
-                        <select id="med-frequency">
-                            <option value="Once a day">Once a day</option>
-                            <option value="Twice a day">Twice a day</option>
-                        </select>
-                    </div>
-                    <div class="setting-row">
-                        <label>Set Alarm Time</label>
-                        <input type="time" id="med-alarm-time">
-                    </div>
-                    <button class="add-med-btn" onclick="addNewMedicine()">➕ Add to Alarm Schedule</button>
+            <div class="grid-card" onclick="openModal('exercise-modal')">
+                <div class="card-icon icon-purple">🏋️</div>
+                <div class="card-info">
+                    <h3>Exercise Animations</h3>
+                    <p>Interactive step-by-step guidance overlays for productive quick desktop workouts.</p>
                 </div>
-                <div class="settings-group">
-                    <h4>Active Reminders Schedule</h4>
-                    <div id="active-med-list" class="med-list-container"></div>
-                </div>
+                <span class="arrow">→</span>
             </div>
-        </div>
-    </div>
 
-    <div id="relaxation-modal" class="modal-overlay hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>🧘‍♂️ Merry Relaxation Center</h3>
-                <span class="close-btn" onclick="closeRelaxationCenter()">&times;</span>
+            <div class="grid-card" id="manual-alarm-trigger">
+                <div class="card-icon icon-orange">🚨</div>
+                <div class="card-info">
+                    <h3>Test Alarm Engines</h3>
+                    <p>Manually simulate an urgent medical dispatcher or alert wake card runtime sequence.</p>
+                </div>
+                <span class="arrow">→</span>
             </div>
-            <div class="modal-body">
-                <div class="settings-group center-content">
-                    <h4>Deep Breathing Guide</h4>
-                    <p class="breathing-subtitle" id="breath-text">Ready to calm down?</p>
+        </main>
+
+        <div class="modal-overlay hidden" id="meditation-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Zen Meditation Center</h3>
+                    <span class="close-btn" onclick="closeModal('meditation-modal')">&times;</span>
+                </div>
+                <div class="center-content">
+                    <p class="breathing-subtitle">Synchronize your breathing with the expanding structural node matrix</p>
                     <div class="breathing-circle-wrapper">
-                        <div class="breathing-circle" id="breathing-bubble"></div>
+                        <div class="breathing-circle" id="breathing-node"></div>
                     </div>
-                    <button class="add-med-btn" id="breath-btn" onclick="toggleBreathingGuide()">Start Breathing Exercise</button>
-                </div>
-                <div class="settings-group">
-                    <h4>Nature Soundscapes</h4>
-                    <div class="setting-row">
-                        <label>Sound Type</label>
-                        <select id="relax-sound-select" onchange="updateRelaxationSound()">
-                            <option value="rain">Soft Summer Rain</option>
-                            <option value="waves">Ocean Shore Waves</option>
-                            <option value="wind">Gentle Forest Wind</option>
-                        </select>
+                    
+                    <div class="meditation-box-wrapper">
+                        <div class="meditation-timer-display" id="med-timer">05:00</div>
+                        <button class="add-med-btn" id="start-timer-btn" style="background:#16a34a;">Start Focus Interval</button>
                     </div>
-                    <div class="setting-row">
-                        <label>Audio Control</label>
-                        <button class="sound-control-toggle-btn" id="relax-sound-btn" onclick="toggleRelaxationSound()">Play Ambient Sound</button>
+
+                    <div class="sound-track-selector">
+                        <button class="ambient-btn" onclick="toggleAmbientSound(this, 'rain')">🌧️ Rain</button>
+                        <button class="ambient-btn" onclick="toggleAmbientSound(this, 'waves')">🌊 Waves</button>
+                        <button class="ambient-btn" onclick="toggleAmbientSound(this, 'forest')">🌲 Synth</button>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div id="exercise-modal" class="modal-overlay hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>🏃‍♂️ Exercise & Activities</h3>
-                <span class="close-btn" onclick="closeExerciseTracker()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="settings-group center-content">
-                    <h4>Daily Step Target</h4>
-                    <h2 style="font-size: 2.5rem; color: #f97316; margin: 10px 0;"><span id="step-count">4,250</span> / 8,000</h2>
-                    <button class="add-med-btn" style="background: #f97316;" onclick="addSteps()">Walk 500 Steps 🚶‍♂️</button>
+        <div class="modal-overlay hidden" id="exercise-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Interactive Workout Guide</h3>
+                    <span class="close-btn" onclick="closeModal('exercise-modal')">&times;</span>
                 </div>
-                <div class="settings-group">
-                    <h4>Quick Stretch Workout (2 Minute Timer)</h4>
-                    <div class="setting-row">
-                        <label id="workout-timer-label">Time Remaining: 02:00</label>
-                        <button class="sound-control-toggle-btn" style="background:#2563eb;" id="workout-btn" onclick="toggleWorkoutTimer()">Start Stretch</button>
+                <div class="exercise-guide-container">
+                    <div class="sound-track-selector" style="margin-top:0;">
+                        <button class="ambient-btn active-item" style="flex:1;" onclick="setExerciseGuide(event, 'squat')">🦵 Squats</button>
+                        <button class="ambient-btn" style="flex:1;" onclick="setExerciseGuide(event, 'stretch')">🙆 Stretch</button>
+                        <button class="ambient-btn" style="flex:1;" onclick="setExerciseGuide(event, 'breathing')">🌬️ Expand</button>
                     </div>
-                </div>
-
-                <div class="settings-group" style="margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px;">
-                    <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: #1e293b; font-weight: 700;">🏋️‍♀️ 20 Core Fitness Routines</h4>
-                    <div id="addon-video-preview-zone" class="hidden" style="margin-bottom: 12px;"></div>
-                    <div id="extended-20-exercise-grid" class="exercise-scroll-box"></div>
-                </div>
-
-                <div class="settings-group" style="background: #f0f9ff; padding: 12px; border-radius: 8px; border: 1px solid #bae6fd;">
-                    <h5 style="margin: 0 0 6px 0; font-size: 0.85rem; color: #0369a1; font-weight: 700;">🌆 Smooth Walk Reminder Alarm</h5>
-                    <div style="display: flex; gap: 8px; align-items: center;">
-                        <input type="time" id="walk-alarm-time" style="margin: 0; flex: 1; padding: 6px 8px; height: 36px;" />
-                        <button class="add-med-btn" onclick="saveWalkingAlarmPipeline()" style="margin: 0; padding: 0 14px; font-size: 0.8rem; height: 36px; white-space: nowrap; background-color: #0284c7; width: auto;">Save Alarm</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="mood-modal" class="modal-overlay hidden">
-        <div class="modal-content" style="max-width:460px;">
-            <div class="modal-header">
-                <h3>😊 How is your mood today?</h3>
-                <span class="close-btn" onclick="closeMoodTracker()">&times;</span>
-            </div>
-            <div class="modal-body center-content">
-                <p style="font-size:0.95rem; color:#64748b; margin-bottom:20px;">Select an emoji to log your feelings:</p>
-                <div style="display:flex; justify-content:space-around; width:100%; font-size:2.5rem; margin-bottom:25px;">
-                    <span style="cursor:pointer; transition:transform 0.2s;" onclick="logMood('Radiant & Blessed 🌟', '🌟')" class="mood-node">🌟</span>
-                    <span style="cursor:pointer; transition:transform 0.2s;" onclick="logMood('Happy & Calm 😄', '😄')" class="mood-node">😄</span>
-                    <span style="cursor:pointer; transition:transform 0.2s;" onclick="logMood('Tired or Neutral 😐', '😐')" class="mood-node">😐</span>
-                    <span style="cursor:pointer; transition:transform 0.2s;" onclick="logMood('Anxious or Overwhelmed 😰', '😰')" class="mood-node">😰</span>
-                    <span style="cursor:pointer; transition:transform 0.2s;" onclick="logMood('Sad or Restless 😢', '😢')" class="mood-node">😢</span>
-                </div>
-                <div class="settings-group" style="width:100%; text-align:left;" id="mood-status-box">
-                    <h4>Current Status</h4>
-                    <p id="current-mood-text" style="font-size:0.95rem; font-weight:600; color:#1e3a8a;">No check-in recorded yet today.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="schedule-modal" class="modal-overlay hidden">
-        <div class="modal-content" style="max-width: 850px; width:95%;">
-            <div class="modal-header">
-                <h3>📅 Core Dashboard Schedule & Agenda</h3>
-                <span class="close-btn" onclick="closeScheduleCompanion()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:20px; margin-bottom:20px;">
-                    <div class="settings-group center-content" style="border-left: 5px solid #0284c7; background:#f0f9ff;">
-                        <h4>💧 Water Chime Reminder Engine</h4>
-                        <div id="water-animation-emoji" style="font-size:3rem; margin:10px 0;">💧</div>
-                        <p id="water-countdown-label" style="font-size:1rem; font-weight:bold; color:#0369a1;">Next Drink In: 30:00</p>
-                        <p style="font-size:0.75rem; color:#64748b; margin-bottom:12px;">Plays a dedicated water chime frequency notification every 30 minutes!</p>
-                        <button class="add-med-btn" style="background:#0284c7;" onclick="logWaterSip()">I Drank Water! 💧</button>
-                    </div>
-
-                    <div class="settings-group" style="border-left: 5px solid #16a34a; background:#f0fdf4;">
-                        <h4>🍳 Custom Meal Routine Planner</h4>
-                        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-                            <div style="display:flex; gap:6px;">
-                                <select id="meal-type-selector" style="width:35%; padding:6px; border-radius:8px; border:1px solid #cbd5e1;">
-                                    <option value="🌅 Breakfast">Breakfast</option>
-                                    <option value="☀️ Lunch">Lunch</option>
-                                    <option value="🌆 Dinner">Dinner</option>
-                                    <option value="🍪 Snack">Snack</option>
-                                </select>
-                                <input type="text" id="meal-input-text" placeholder="What are you eating today?..." style="flex:1; padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; outline:none;">
-                            </div>
-                            <button class="add-med-btn" style="background:#16a34a; padding:8px; margin:0;" onclick="addNewMealRecord()">💾 Save Meal Item</button>
-                        </div>
-                        <p style="font-size:0.7rem; color:#64748b; margin-bottom:6px; font-style:italic;">Click on any logged meal below to clear it from your dashboard plan:</p>
-                        <div id="meals-list-render-bucket" style="display:flex; flex-direction:column; gap:6px; max-height:130px; overflow-y:auto;"></div>
-                    </div>
-                </div>
-
-                <div class="settings-group" style="background:white; border:1px solid #e2e8f0; padding:20px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:2px solid #f1f5f9; padding-bottom:10px;">
-                        <h4 id="calendar-month-year-title" style="font-size:1.2rem; color:#0f172a; margin:0;">July 2026</h4>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <select id="calendar-year-selector" onchange="changeCalendarTimelineContext()" style="padding:4px 8px; border-radius:6px; border:1px solid #cbd5e1; font-weight:bold; color:#1e293b;">
-                                <option value="2026">2026</option>
-                                <option value="2027">2027</option>
-                                <option value="2028">2028</option>
-                                <option value="2029">2029</option>
-                                <option value="2030">2030</option>
-                            </select>
-                            <button onclick="navigateCalendarMonth(-1)" style="background:#f1f5f9; border:1px solid #cbd5e1; padding:4px 10px; border-radius:6px; cursor:pointer; font-weight:bold;">◀</button>
-                            <button onclick="navigateCalendarMonth(1)" style="background:#f1f5f9; border:1px solid #cbd5e1; padding:4px 10px; border-radius:6px; cursor:pointer; font-weight:bold;">▶</button>
+                    
+                    <div class="guide-illustration-box" id="guide-box" data-exercise="squat">
+                        <div class="avatar-body">
+                            <div class="avatar-head"></div>
                         </div>
                     </div>
-                    <div id="calendar-grid-wrapper" style="display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; text-align:center; font-size:0.85rem;"></div>
-                </div>
-
-                <div class="settings-group">
-                    <h4>📝 Task To-Do Manager Matrix</h4>
-                    <div style="display:flex; gap:10px; margin-bottom:12px;">
-                        <input type="text" id="todo-input-text" placeholder="Add custom task (e.g., Final Exam)..." style="flex:1; padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px; outline:none;">
-                        <select id="todo-time-context" style="width:30%; padding:8px; border:1px solid #cbd5e1; border-radius:8px;">
-                            <option value="upcoming">Upcoming 🟡</option>
-                            <option value="past">Completed Track 🟢</option>
-                        </select>
-                        <button class="add-med-btn" style="width:auto; margin:0; padding:0 15px;" onclick="addNewTodoItem()">➕</button>
-                    </div>
-                    <div id="todo-list-render-bucket" style="display:flex; flex-direction:column; gap:8px; max-height:160px; overflow-y:auto;"></div>
+                    <p style="margin-top:15px; font-size:0.9rem; color:#64748b; text-align:center;" id="exercise-desc">
+                        Keep your feet shoulder-width apart, drop your hips down towards the heels smoothly, and power back upwards.
+                    </p>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div id="games-modal" class="modal-overlay hidden">
-        <div class="modal-content games-manager-content">
-            <div class="modal-header">
-                <h3>🎮 Merry Games Center</h3>
-                <span class="close-btn" onclick="closeGamesZone()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="games-menu-list" id="games-menu-list">
-                    <div class="game-menu-item" onclick="launchGame('memory')">
-                        <span class="game-item-emoji">🧠</span>
-                        <div class="game-item-info">
-                            <h5>Memory Card Match</h5>
-                            <p>Match tokens. Level increases board count pairs.</p>
-                        </div>
-                        <button class="play-small-btn">Play</button>
-                    </div>
-                    <div class="game-menu-item" onclick="launchGame('breathing')">
-                        <span class="game-item-emoji">🎈</span>
-                        <div class="game-item-info">
-                            <h5>Balloon Popper</h5>
-                            <p>Pop the ball before it fades. Targets speed up per level.</p>
-                        </div>
-                        <button class="play-small-btn">Play</button>
-                    </div>
-                    <div class="game-menu-item" onclick="launchGame('focus')">
-                        <span class="game-item-emoji">🔢</span>
-                        <div class="game-item-info">
-                            <h5>Math Focus Sharpener</h5>
-                            <p>Solve quick arithmetic addition cards under timed pressure.</p>
-                        </div>
-                        <button class="play-small-btn">Play</button>
-                    </div>
-                    <div class="game-menu-item" onclick="launchGame('reflex')">
-                        <span class="game-item-emoji">⚡</span>
-                        <div class="game-item-info">
-                            <h5>Reaction Clicker</h5>
-                            <p>Tap the green button instantly. Timers shrink per level.</p>
-                        </div>
-                        <button class="play-small-btn">Play</button>
-                    </div>
-                    <div class="game-menu-item" onclick="launchGame('wordle')">
-                        <span class="game-item-emoji">📝</span>
-                        <div class="game-item-info">
-                            <h5>Wellness Word Guesser</h5>
-                            <p>Type matching characters. Level shortens clues.</p>
-                        </div>
-                        <button class="play-small-btn">Play</button>
-                    </div>
+        <div class="modal-overlay hidden alarm-style" id="critical-alarm-overlay">
+            <div class="modal-content urgent-card">
+                <span class="alarm-animation-icon">🚨</span>
+                <h2>CRITICAL SYSTEM ALARM</h2>
+                <h3 id="alarm-title-text">Medicine Reminder: Vitamin D3 Capsule</h3>
+                <p>Ensure you consume water immediately with your prescribed schedule dose track.</p>
+                
+                <div class="audio-visual-wave">
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
                 </div>
 
-                <div class="active-game-viewport hidden" id="active-game-viewport">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <button class="back-to-games-btn" onclick="exitToGamesMenu()">← Back</button>
-                        <h4 id="game-level-indicator" style="background:#fef08a; color:#854d0e; padding:4px 10px; border-radius:8px; font-size:0.85rem; font-weight:bold;">Level 1 / 50</h4>
-                    </div>
-                    <h4 id="active-game-title" style="margin: 10px 0 2px 0; text-align: center;">Game Loading...</h4>
-                    <p id="active-game-score" style="font-size:0.85rem; text-align:center; color:#64748b; margin-bottom: 10px;">Score: 0</p>
-                    <div class="game-sandbox-stage" id="game-sandbox-stage"></div>
+                <div class="alarm-action-buttons">
+                    <button class="take-med-btn" onclick="silenceAlarm(true)">Confirm Action</button>
+                    <button class="snooze-med-btn" onclick="silenceAlarm(false)">Snooze (5m)</button>
                 </div>
             </div>
         </div>
+
     </div>
 
-    <div class="ai-floating-wrapper">
-        <div class="ai-chat-window hidden" id="ai-chat-box">
-            <div class="ai-chat-header">
-                <div class="ai-status-dot">🤖</div>
-                <div>
-                    <h4>Merry AI</h4>
-                    <p>Online Companion</p>
-                </div>
-                <span class="close-chat" onclick="toggleAiChat()">&times;</span>
-            </div>
-            <div class="ai-chat-messages">
-                <div class="msg ai-msg">Hello! Ready to focus on health goals today? 💙</div>
-            </div>
-            <div class="ai-chat-input-area">
-                <input type="text" placeholder="Type a message...">
-                <button onclick="alert('AI brain logic running!')">Send</button>
-            </div>
-        </div>
-        <div class="ai-floating-btn" onclick="toggleAiChat()">🤖</div>
-    </div>
-
-    <div id="alarm-alert-modal" class="modal-overlay alarm-style hidden">
-        <div class="modal-content urgent-card">
-            <div class="alarm-animation-icon">🔔</div>
-            <h2>Time for your Medicine!</h2>
-            <h3 id="alarm-med-name">Medicine</h3>
-            <p id="alarm-med-details">Dosage Details</p>
-            <p id="alarm-med-time">Scheduled Time: 00:00</p>
-            <div class="alarm-action-buttons">
-                <button class="take-med-btn" onclick="dismissAlarm()">💊 I Have Taken It</button>
-                <button class="snooze-med-btn" onclick="snoozeAlarm()">⏰ Snooze</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="notification-dropdown" class="dropdown-box hidden">
-        <div class="dropdown-header">
-            <h4>Notifications</h4>
-            <button onclick="clearNotifications()">Clear</button>
-        </div>
-        <div class="dropdown-item active-item">✨ Single page format architecture is running smoothly.</div>
-    </div>
-
-    <div id="settings-modal" class="modal-overlay hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>App Settings & Profile</h3>
-                <span class="close-btn" onclick="toggleSettings()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="settings-group">
-                    <h4>👤 User Profile</h4>
-                    <div class="setting-row">
-                        <label>Dark Mode 🌙</label>
-                        <input type="checkbox" id="dark-mode-toggle" onchange="applyDarkMode()">
-                    </div>
-                </div>
-                <div class="settings-group">
-                    <h4>📳 System Settings</h4>
-                    <div class="setting-row">
-                        <label>Vibration Haptics</label>
-                        <input type="checkbox" id="settings-vib" checked>
-                    </div>
-                </div>
-                <button class="save-settings-btn" onclick="toggleSettings()">Close Settings</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="home-script.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
