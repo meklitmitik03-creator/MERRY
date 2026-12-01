@@ -250,3 +250,7 @@ input:focus, select:focus {
     max-width: 1400px; 
     padding: 30px;
 }
+.dark-theme .wordle-letter { 
+    background-color: #1e293b; 
+    border-color: #334155; 
+}
