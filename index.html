@@ -4,107 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MindBuddy - Care Reminder</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .auth-container {
-            background: white;
-            padding: 30px;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 400px; /* Ensures it looks like a phone app container on desktop */
-            text-align: center;
-        }
-
-        .logo {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            color: #4a90e2;
-        }
-
-        h2 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-        }
-
-        .input-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #666;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            font-size: 1rem;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        input:focus, select:focus {
-            border-color: #4a90e2;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 14px;
-            background-color: #4a90e2;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: background 0.2s;
-        }
-
-        .btn:hover {
-            background-color: #357abd;
-        }
-
-        .toggle-text {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            color: #666;
-        }
-
-        .toggle-text a {
-            color: #4a90e2;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        /* Hidden class for toggling between login and signup */
-        .hidden {
-            display: none;
-		}
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -114,12 +14,12 @@
     <div id="login-form">
         <h2>Welcome Back</h2>
         <div class="input-group">
-            <label>Email</label>
-            <input type="email" placeholder="Enter your email">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="Enter your email">
         </div>
         <div class="input-group">
-            <label>Password</label>
-            <input type="password" placeholder="Enter your password">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password">
         </div>
         <button class="btn" onclick="login()">Log In</button>
         <p class="toggle-text">New here? <a href="#" onclick="toggleAuth()">Create an account</a></p>
@@ -128,15 +28,15 @@
     <div id="signup-form" class="hidden">
         <h2>Create Profile</h2>
         <div class="input-group">
-            <label>Name</label>
+            <label for="user-name">Name</label>
             <input type="text" id="user-name" placeholder="What should we call you?">
         </div>
         <div class="input-group">
-            <label>Age</label>
+            <label for="user-age">Age</label>
             <input type="number" id="user-age" placeholder="Your age">
         </div>
         <div class="input-group">
-            <label>Main Focus / Challenge</label>
+            <label for="user-condition">Main Focus / Challenge</label>
             <select id="user-condition">
                 <option value="memory">Memory Reminders</option>
                 <option value="autism">Autism / Routine Support</option>
@@ -145,46 +45,26 @@
             </select>
         </div>
         <div class="input-group">
-            <label>Medicine Name</label>
+            <label for="med-name">Medicine Name</label>
             <input type="text" id="med-name" placeholder="e.g., Vitamin D">
         </div>
         <div class="input-group">
-            <label>Reminder Time</label>
+            <label for="med-time">Reminder Time</label>
             <input type="time" id="med-time">
         </div>
         <div class="input-group">
-            <label>Email</label>
-            <input type="email" placeholder="Choose an email">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" placeholder="Choose an email">
         </div>
         <div class="input-group">
-            <label>Password</label>
-            <input type="password" placeholder="Create a password">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" placeholder="Create a password">
         </div>
         <button class="btn" onclick="signup()">Start My Journey</button>
         <p class="toggle-text">Already have an account? <a href="#" onclick="toggleAuth()">Log In</a></p>
     </div>
 </div>
 
-<script>
-    function toggleAuth() {
-        document.getElementById('login-form').classList.toggle('hidden');
-        document.getElementById('signup-form').classList.toggle('hidden');
-    }
-
-    function login() {
-        alert("Authentication system connecting soon! Moving to main dashboard demo...");
-        // Here we will later route to the game dashboard page
-    }
-
-    function signup() {
-        const name = document.getElementById('user-name').value;
-        const med = document.getElementById('med-name').value;
-        const time = document.getElementById('med-time').value;
-        
-        alert(`Account created for ${name}! We will remind you to take your ${med} at ${time}.`);
-        // Here we will save data to the database
-    }
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
