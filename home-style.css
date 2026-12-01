@@ -254,3 +254,8 @@ input:focus, select:focus {
     background-color: #1e293b; 
     border-color: #334155; 
 }
+@media (max-width: 768px) {
+    .standard-margin {
+        padding: 15px;
+    }
+}
