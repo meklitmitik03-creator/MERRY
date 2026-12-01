@@ -1,299 +1,324 @@
-/* ==========================================================================
-   1. UNIVERSAL RESET & UNIFIED SYSTEM FONT STACK (PERFECT PC & MOBILE)
-   ========================================================================== */
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 body {
-    background-color: #f8fafc;
-    color: #1e293b;
-    transition: background-color 0.3s, color 0.3s;
+    background: #e9eff6;
+    min-height: 100vh;
+    display: flex;
     overflow-x: hidden;
 }
 
-.standard-margin {
-    margin: 0 auto !important;
-    max-width: 1400px; 
-    padding: 30px;
+/* SIDEBAR HIDEABLE MENU STYLES */
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    background: white;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 10px;
+    width: 240px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.app-container {
-    min-height: 100vh;
+.side-nav.minimized {
+    width: 70px;
 }
 
-/* ==========================================================================
-   2. TOP HERO SECTION & PROFILE CARDS
-   ========================================================================== */
-.hero-section {
-    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-    color: white;
-    padding: 35px 40px;
-    border-radius: 24px;
+.toggle-sidebar-btn {
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+    text-align: center;
+    color: #475569;
+    align-self: flex-start;
     margin-bottom: 30px;
-    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+    width: 100%;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    border-radius: 12px;
+    color: #64748b;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 1rem;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.nav-icon {
+    font-size: 1.4rem;
+}
+
+.side-nav.minimized .nav-text {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.nav-item.active {
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* Master Page Shift Margin to accommodate Sidebar width grid changes */
+.app-container {
+    flex: 1;
+    margin-left: 70px;
+    min-height: 100vh;
+    background: #f7f9fc;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: margin-left 0.3s ease;
+}
+
+/* Top Banner Block */
+.hero-section {
+    background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%);
+    padding: 30px 40px 50px 40px;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    color: white;
 }
 
 .app-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
-.header-title h1 { 
-    font-size: 2.2rem; 
-    font-weight: 800; 
-    letter-spacing: -0.5px; 
-}
+.header-title h1 { font-size: 2.2rem; font-weight: bold; text-align: center;}
+.header-title p { font-size: 0.95rem; opacity: 0.8; text-align: center; margin-top: 4px; }
+.header-icons { display: flex; gap: 20px; font-size: 1.5rem; }
 
-.header-title p { 
-    font-size: 1rem; 
-    opacity: 0.8; 
+.icon-badge { position: relative; cursor: pointer; }
+.badge {
+    position: absolute; top: -5px; right: -5px; background: #ef4444;
+    font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; color: white;
 }
-
-.header-icons { 
-    display: flex; 
-    gap: 20px; 
-    font-size: 1.5rem; 
-    cursor: pointer; 
-}
-
-.icon-badge { 
-    position: relative; 
-}
-
-.badge { 
-    position: absolute; 
-    top: -5px; 
-    right: -5px; 
-    background: #ef4444; 
-    color: white; 
-    font-size: 0.7rem; 
-    padding: 2px 6px; 
-    border-radius: 10px; 
-}
+.icon-setting { cursor: pointer; }
 
 .welcome-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 25px 35px;
-    border-radius: 18px;
-    backdrop-filter: blur(10px);
+    background: white; border-radius: 24px; padding: 25px 40px; color: #1e293b;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); max-width: 1200px; margin: 0 auto; width: 100%;
 }
 
-.welcome-text h2 { font-size: 1.8rem; margin-bottom: 6px; }
-.welcome-text p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 8px; }
-.welcome-text strong { font-weight: 700; font-size: 1.1rem; }
+.welcome-text h2 { font-size: 1.6rem; margin-bottom: 6px; }
+.welcome-text p { font-size: 1rem; color: #64748b; }
+.welcome-text strong { font-size: 1rem; color: #2563eb; display:block; margin-top: 6px;}
+.heart-avatar { font-size: 4rem; animation: pulse 2s infinite ease-in-out; }
 
-.heart-avatar { 
-    font-size: 3rem; 
-    background: white; 
-    width: 75px; 
-    height: 75px; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    border-radius: 50%; 
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
 }
 
-/* ==========================================================================
-   3. PC DASHBOARD GRID LAYOUT (TILES SPREAD SIDE-BY-SIDE)
-   ========================================================================== */
+.main-content {
+    flex: 1; padding: 40px; display: flex; flex-direction: column;
+    gap: 24px; max-width: 1200px; width: 100%; margin: 0 auto;
+}
+
 .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 24px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
 }
 
 .grid-card {
-    background: white;
-    padding: 24px;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    cursor: pointer;
-    border: 1px solid #e2e8f0;
-    transition: transform 0.2s, box-shadow 0.2s;
-    min-height: 110px;
+    background: white; border-radius: 24px; padding: 24px; display: flex;
+    flex-direction: column; justify-content: space-between; position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02); cursor: pointer; min-height: 160px;
 }
-
-.grid-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
-}
+.grid-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
 
 .card-icon {
-    width: 55px;
-    height: 55px;
-    border-radius: 14px;
+    width: 55px; height: 55px; border-radius: 50%; display: flex;
+    justify-content: center; align-items: center; font-size: 1.8rem; margin-bottom: 16px;
+}
+
+.icon-purple { background-color: #e0e7ff; color: #4f46e5; }
+.icon-green { background-color: #dcfce7; color: #16a34a; }
+.icon-yellow { background-color: #fef9c3; color: #ca8a04; }
+.icon-pink { background-color: #ffe4e6; color: #e11d48; }
+.icon-orange { background-color: #ffedd5; color: #ea580c; }
+
+.card-info h3 { font-size: 1.1rem; color: #1e293b; margin-bottom: 6px; font-weight: 700; }
+.card-info p { font-size: 0.85rem; color: #64748b; line-height: 1.4; }
+.arrow { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: #cbd5e1; }
+
+.hidden { display: none !important; }
+
+/* NOTIFICATION OVERLAYS */
+.dropdown-box {
+    position: absolute; top: 75px; right: 40px; background: white; width: 320px;
+    border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 100; border: 1px solid #e2e8f0; overflow: hidden;
+}
+.dropdown-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+.dropdown-header h4 { color: #1e293b; font-size: 0.95rem; }
+.dropdown-header button { background: none; border: none; color: #2563eb; font-weight: 600; cursor: pointer; font-size: 0.8rem; }
+.dropdown-item { padding: 12px 16px; font-size: 0.85rem; color: #475569; border-bottom: 1px solid #f1f5f9; text-align: left; }
+.dropdown-item.active-item { background: #eff6ff; font-weight: 500; }
+
+/* SETTINGS POPUP MODAL */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center; z-index: 200;
+}
+.modal-content {
+    background: white; width: 95%; max-width: 500px; height: 80vh;
+    border-radius: 24px; padding: 24px; box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+    display: flex; flex-direction: column;
+}
+.modal-body { flex: 1; overflow-y: auto; padding-right: 5px; margin-top: 15px;}
+.close-btn { font-size: 1.8rem; color: #94a3b8; cursor: pointer; }
+
+.settings-group { background: #f8fafc; border-radius: 16px; padding: 16px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+.settings-group h4 { font-size: 0.95rem; color: #475569; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; text-align: left;}
+.setting-row label { font-size: 0.9rem; color: #334155; font-weight: 500; }
+.setting-row input[type="text"], .setting-row select { padding: 8px 12px; border: 2px solid #e2e8f0; border-radius: 8px; background: white;}
+.setting-row input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
+.info-links p { font-size: 0.9rem; color: #2563eb; padding: 6px 0; cursor: pointer; }
+.logout-btn { width: 100%; background: #ef4444; color: white; padding: 12px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; margin-bottom: 10px;}
+.save-settings-btn { width: 100%; background: #2563eb; color: white; padding: 12px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+
+/* FLOATING AI CHAT BOT VIEW STYLES */
+.ai-floating-wrapper {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+    z-index: 180;
+}
+
+.ai-floating-btn {
+    width: 60px;
+    height: 60px;
+    background: #2563eb;
+    color: white;
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.6rem;
-    flex-shrink: 0;
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+    transition: transform 0.2s;
+}
+.ai-floating-btn:hover { transform: scale(1.05); }
+
+.ai-chat-window {
+    width: 360px;
+    height: 480px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
-.icon-purple { background: #f3e8ff; color: #a855f7; }
-.icon-green { background: #dcfce7; color: #22c55e; }
-.icon-yellow { background: #fef9c3; color: #eab308; }
-.icon-orange { background: #ffedd5; color: #f97316; }
-
-.card-info { flex: 1; }
-.card-info h3 { font-size: 1.15rem; color: #1e293b; font-weight: 700; margin-bottom: 4px; }
-.card-info p { font-size: 0.9rem; color: #64748b; line-height: 1.4; }
-.arrow { font-size: 1.6rem; color: #cbd5e1; }
-
-/* ==========================================================================
-   4. MODALS OVERLAY STRUCTURAL CANVAS
-   ========================================================================== */
-.modal-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(4px);
-    display: flex; justify-content: center; align-items: center;
-    z-index: 1000; opacity: 1; transition: opacity 0.2s;
+.ai-chat-header {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
-.modal-overlay.hidden { display: none !important; opacity: 0; }
+.ai-status-dot { font-size: 1.5rem; }
+.ai-chat-header h4 { font-size: 1rem; font-weight: bold; }
+.ai-chat-header p { font-size: 0.75rem; opacity: 0.9; }
+.close-chat { font-size: 1.6rem; cursor: pointer; margin-left: auto; opacity: 0.8; }
 
-.modal-content {
-    background: white; width: 90%; max-width: 550px;
-    border-radius: 24px; padding: 28px; max-height: 90vh; overflow-y: auto;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+.ai-chat-messages {
+    flex: 1;
+    background: #f8fafc;
+    padding: 20px;
+    overflow-y: auto;
 }
+.msg {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    max-width: 85%;
+    line-height: 1.4;
+}
+.ai-msg { background: white; color: #1e293b; border-bottom-left-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
 
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.modal-header h3 { font-size: 1.35rem; font-weight: 800; color: #0f172a; }
-.close-btn { font-size: 1.6rem; color: #94a3b8; cursor: pointer; }
-
-/* ==========================================================================
-   5. RELAXATION CENTER CORE OBJECT VISUALS
-   ========================================================================== */
-.center-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.breathing-subtitle { font-size: 0.95rem; margin-bottom: 10px; color: #475569; }
-.breathing-circle-wrapper { width: 150px; height: 150px; display: flex; justify-content: center; align-items: center; margin: 15px 0; }
-.breathing-circle { width: 70px; height: 70px; background: radial-gradient(circle, #4ade80 0%, #22c55e 100%); border-radius: 50%; transition: width 4s ease-in-out, height 4s ease-in-out; }
-.breathing-circle.inhale { width: 140px; height: 140px; box-shadow: 0 0 30px rgba(34, 197, 94, 0.6); }
-.add-med-btn { width: 100%; background: #2563eb; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; font-size: 0.95rem; cursor: pointer; margin-top: 5px; }
-
-/* ==========================================================================
-   6. MEDICAL & ALARM OVERLAY WINDOW SETUP (SYSTEM ALARMS)
-   ========================================================================== */
-.alarm-style .urgent-card { text-align: center; border: 3px solid #ef4444; background: #fff5f5; max-width: 420px; animation: urgent-pulse 2s infinite alternate; }
-.alarm-style h2 { font-size: 1.4rem; font-weight: 800; color: #991b1b; margin-bottom: 5px; }
-.alarm-style h3 { font-size: 1.1rem; color: #1e293b; margin-bottom: 4px; }
-.alarm-style p { font-size: 0.85rem; color: #64748b; }
-
-.alarm-animation-icon { 
-    font-size: 3.5rem; 
-    animation: alarm-wobble 0.5s infinite linear; 
-    margin-bottom: 10px; 
-    display: inline-block; 
-    filter: drop-shadow(0 4px 6px rgba(239, 68, 68, 0.3));
+.ai-chat-input-area {
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+}
+.ai-chat-input-area input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    outline: none;
+}
+.ai-chat-input-area button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0 18px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.alarm-action-buttons { display: flex; gap: 10px; margin-top: 15px; width: 100%; }
-.take-med-btn { flex: 1; background: #22c55e; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
-.snooze-med-btn { flex: 1; background: #64748b; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+/* URGENT ALARM OVERRIDES */
+.modal-overlay.alarm-style { background: rgba(239, 68, 68, 0.6) !important; backdrop-filter: blur(8px); }
+.urgent-card { text-align: center; border: 4px solid #ef4444 !important; animation: shake 0.5s infinite; }
+.alarm-animation-icon { font-size: 5rem; animation: ring 0.4s infinite alternate; }
+.alarm-action-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 25px; width: 100%; }
+.take-med-btn { background: #16a34a; color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+.snooze-med-btn { background: #64748b; color: white; border: none; padding: 12px; border-radius: 14px; font-size: 0.95rem; cursor: pointer; }
 
-/* Audio Waves Indicator Elements */
-.audio-visual-wave { display: flex; justify-content: center; align-items: center; gap: 4px; margin: 12px 0; height: 30px; }
-.audio-bar { width: 4px; height: 10px; background: #ef4444; border-radius: 2px; animation: bar-bounce 0.6s infinite alternate ease-in-out; }
-.audio-bar:nth-child(2) { animation-delay: 0.15s; background: #f43f5e; }
-.audio-bar:nth-child(3) { animation-delay: 0.3s; background: #3b82f6; }
-.audio-bar:nth-child(4) { animation-delay: 0.45s; background: #10b981; }
+@keyframes ring { 0% { transform: rotate(-15deg); } 100% { transform: rotate(15deg); } }
+@keyframes shake { 0% { transform: translate(0, 0); } 25% { transform: translate(-2px, 2px); } 50% { transform: translate(2px, -2px); } 75% { transform: translate(-1px, -1px); } 100% { transform: translate(0, 0); } }
 
-/* ==========================================================================
-   7. INTERACTIVE MEDITATION EXERCISES & SOUND CONTROLS
-   ========================================================================== */
-.meditation-box-wrapper { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 20px; padding: 24px; text-align: center; margin-top: 15px; width: 100%; }
-.meditation-timer-display { font-size: 2.5rem; font-weight: 800; color: #16a34a; font-family: monospace; margin: 10px 0; }
-.sound-track-selector { display: flex; gap: 8px; justify-content: center; margin: 15px 0; width: 100%; }
+/* DYNAMIC ACCESSIBILITY SYSTEM VARIANT CLASS MODULES */
+.dark-theme .app-container { background-color: #0f172a; }
+.dark-theme .welcome-card, .dark-theme .grid-card, .dark-theme .modal-content, .dark-theme .dropdown-box, .dark-theme .side-nav, .dark-theme .ai-chat-window { background-color: #1e293b; color: #f8fafc; }
+.dark-theme .card-info h3, .dark-theme .modal-header h3, .dark-theme .setting-row label { color: #f8fafc; }
+.dark-theme .card-info p, .dark-theme .welcome-text p { color: #94a3b8; }
+.dark-theme .settings-group, .dark-theme .dropdown-header { background-color: #334155; border-color: #475569; }
 
-.ambient-btn {
-    background: white; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; color: #1e293b;
-}
-.ambient-btn.playing { background: #dcfce7; border-color: #22c55e; color: #15803d; font-weight: bold; box-shadow: 0 2px 8px rgba(34, 197, 94, 0.2); }
+.large-font h1 { font-size: 2.5rem !important; }
+.large-font h2 { font-size: 2.2rem !important; }
+.large-font h3, .large-font label { font-size: 1.4rem !important; }
+.large-font p { font-size: 1.1rem !important; }
 
-/* ==========================================================================
-   8. EXERCISE ANIMATION GUIDES (WALKTHROUGH POPUPS)
-   ========================================================================== */
-.exercise-guide-container { display: flex; flex-direction: column; align-items: center; padding: 10px; width: 100%; }
-.guide-illustration-box {
-    width: 100%; max-width: 320px; height: 200px; background: #f1f5f9; border-radius: 16px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; border: 1px solid #e2e8f0; margin-top: 15px;
-}
-
-/* Vector Avatar for Workouts */
-.avatar-body { width: 50px; height: 80px; background: #3b82f6; border-radius: 25px; position: relative; transform-origin: bottom center; }
-.avatar-head { width: 34px; height: 34px; background: #fed7aa; border-radius: 50%; position: absolute; top: -40px; left: 8px; }
-
-/* Dynamic Animation Configurations per Exercise Mode */
-.guide-illustration-box[data-exercise="squat"] .avatar-body { animation: guide-squat-anim 3s infinite ease-in-out; }
-.guide-illustration-box[data-exercise="stretch"] .avatar-body { animation: guide-stretch-anim 4s infinite ease-in-out; }
-.guide-illustration-box[data-exercise="breathing"] .avatar-body { animation: guide-breathe-anim 5s infinite ease-in-out; }
-
-/* ==========================================================================
-   9. NOTIFICATIONS DROPDOWN ENGINE OVERLAYS
-   ========================================================================== */
-.dropdown-box { position: absolute; top: 70px; right: 30px; background: white; border: 1px solid #cbd5e1; border-radius: 12px; width: 280px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 101; font-size: 0.85rem; }
-.dropdown-header { display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 6px; font-weight: bold; color: #0f172a; }
-.dropdown-header button { background: none; border: none; color: #2563eb; cursor: pointer; font-weight: bold; }
-.dropdown-item { padding: 6px; border-radius: 6px; line-height: 1.3; color: #475569; }
-.active-item { background: #eff6ff; color: #1e40af; }
-.hidden { display: none !important; }
-
-/* ==========================================================================
-   10. SYSTEM KEYFRAME ARRAYS (ANIMATIONS DRIVERS)
-   ========================================================================== */
-@keyframes alarm-wobble {
-    0% { transform: rotate(0deg) scale(1); }
-    15% { transform: rotate(-12deg) scale(1.08); }
-    30% { transform: rotate(10deg) scale(1.08); }
-    45% { transform: rotate(-10deg) scale(1.08); }
-    60% { transform: rotate(8deg) scale(1.08); }
-    75% { transform: rotate(-8deg) scale(1.08); }
-    100% { transform: rotate(0deg) scale(1); }
-}
-@keyframes urgent-pulse {
-    from { box-shadow: 0 0 0px rgba(239, 68, 68, 0); border-color: #ef4444; }
-    to { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); border-color: #b91c1c; }
-}
-@keyframes bar-bounce {
-    from { height: 6px; }
-    to { height: 26px; }
-}
-@keyframes guide-squat-anim {
-    0%, 100% { transform: scaleY(1) translateY(0); }
-    50% { transform: scaleY(0.65) translateY(24px); background: #1d4ed8; }
-}
-@keyframes guide-stretch-anim {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-15deg); }
-    75% { transform: rotate(15deg); }
-}
-@keyframes guide-breathe-anim {
-    0%, 100% { transform: scale(0.9); opacity: 0.8; }
-    50% { transform: scale(1.2); opacity: 1; background: #10b981; }
-}
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* ==========================================================================
-   11. DARK THEME CONTRAST STYLES TRANSITION MATRICES
-   ========================================================================== */
-.dark-theme { background-color: #0f172a; color: #f1f5f9; }
-.dark-theme .grid-card, .dark-theme .modal-content, .dark-theme .ambient-btn { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
-.dark-theme .card-info h3, .dark-theme .modal-header h3, .dark-theme .dropdown-header { color: white; }
-.dark-theme .game-sandbox-stage, .dark-theme .dropdown-box, .dark-theme .guide-illustration-box, .dark-theme .meditation-box-wrapper { background-color: #0f172a; border-color: #334155; }
-
-@media (max-width: 768px) { .standard-margin { padding: 15px; } }
+.high-contrast-theme { background: black !important; }
+.high-contrast-theme .app-container, .high-contrast-theme .welcome-card, .high-contrast-theme .grid-card, .high-contrast-theme .modal-content, .high-contrast-theme .side-nav { background: black !important; border: 3px solid white !important; color: white !important; }
+.high-contrast-theme h1, .high-contrast-theme h2, .high-contrast-theme h3, .high-contrast-theme p, .high-contrast-theme label { color: yellow !important; }
