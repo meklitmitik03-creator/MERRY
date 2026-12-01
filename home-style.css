@@ -1,261 +1,299 @@
 /* ==========================================================================
-   MERRY HEALTH DASHBOARD - MODERN GLOBAL APPLICATION ENGINE CSS
+   1. UNIVERSAL RESET & UNIFIED SYSTEM FONT STACK (PERFECT PC & MOBILE)
    ========================================================================== */
-
-/* --- Base Variables & Core Variables --- */
-:root {
-    --bg-primary: #f8fafc;
-    --bg-surface: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    
-    --primary: #3b82f6;
-    --primary-hover: #2563eb;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --accent: #a855f7;
-    
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-    --transition: all 0.2s ease-in-out;
-}
-
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-primary);
-    color: var(--text-main);
-    line-height: 1.5;
-    padding: 20px;
-    transition: var(--transition);
-}
-
-/* --- Layout Architecture --- */
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.card {
-    background-color: var(--bg-surface);
-    border-radius: var(--radius-md);
-    padding: 20px;
-    box-shadow: var(--shadow);
-    border: 1px solid #e2e8f0;
-    transition: var(--transition);
-}
-
-.card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
-}
-
-/* --- Global Components & Buttons --- */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border-radius: var(--radius-sm);
-    border: none;
-    cursor: pointer;
-    transition: var(--transition);
-    background-color: var(--primary);
-    color: white;
-}
-
-.btn:hover { background-color: var(--primary-hover); }
-.btn-success { background-color: var(--success); }
-.btn-success:hover { background-color: #059669; }
-.btn-danger { background-color: var(--danger); }
-.btn-danger:hover { background-color: #dc2626; }
-
-.play-small-btn {
-    padding: 6px 12px;
-    font-size: 0.8rem;
-    background-color: var(--accent);
-    color: white;
-    border: none;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    font-weight: bold;
-}
-
-/* --- Modal Base Architecture --- */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(4px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    transition: var(--transition);
-}
-
-.modal-content {
-    background: var(--bg-surface);
-    padding: 24px;
-    border-radius: var(--radius-lg);
-    width: 90%;
-    max-width: 500px;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
-    position: relative;
-    border: 1px solid #e2e8f0;
-}
-
-.hidden {
-    display: none !important;
-}
-
-/* --- Custom Form Control Inputs --- */
-input, select {
-    width: 100%;
-    padding: 10px;
-    margin: 8px 0;
-    border: 1px solid #cbd5e1;
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
     background-color: #f8fafc;
-    color: var(--text-main);
-    outline: none;
+    color: #1e293b;
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
 }
 
-input:focus, select:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-}
-
-/* --- Native Navigation Dropdowns --- */
-.dropdown-container {
-    position: relative;
-    display: inline-block;
-}
-
-.dropdown-menu {
-    position: absolute;
-    right: 0;
-    top: 100%;
-    width: 280px;
-    background: var(--bg-surface);
-    border: 1px solid #e2e8f0;
-    border-radius: var(--radius-md);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-    z-index: 500;
-    padding: 8px 0;
-}
-
-.dropdown-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.dropdown-item {
-    padding: 10px 12px;
-    font-size: 0.85rem;
-    border-bottom: 1px solid #f1f5f9;
-}
-
-/* --- Interactive Breathing Dynamic Bubble --- */
-#breathing-bubble {
-    width: 80px;
-    height: 80px;
-    background: var(--success);
-    border-radius: 50%;
-    margin: 30px auto;
-    transition: transform 4s ease-in-out, background-color 4s ease-in-out;
-    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
-}
-
-/* --- Calendar Matrix Grid --- */
-#calendar-grid-wrapper {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-    text-align: center;
-    margin-top: 12px;
-}
-
-/* --- Avatar & Sport Elements --- */
-#avatar-sprite {
-    font-size: 3rem;
-    text-align: center;
-    margin: 15px 0;
-    animation: pulse 2s infinite ease-in-out;
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-}
-
-/* --- Floating Smart AI Console Viewports --- */
-.ai-chat-floating-container {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 999;
-}
-
-.ai-chat-box {
-    width: 320px;
-    height: 400px;
-    background: var(--bg-surface);
-    border: 1px solid #e2e8f0;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    margin-bottom: 12px;
-}
-
-.ai-messages-bucket {
-    flex: 1;
-    padding: 12px;
-    overflow-y: auto;
-    background: #fafafa;
-}
-
-/* --- Badge & Tags Count Components --- */
-.badge {
-    background-color: var(--danger);
-    color: white;
-    font-size: 0.75rem;
-    padding: 2px 6px;
-    border-radius: 10px;
-    font-weight: bold;
-}
 .standard-margin {
     margin: 0 auto !important;
     max-width: 1400px; 
     padding: 30px;
 }
-.dark-theme .wordle-letter { 
-    background-color: #1e293b; 
-    border-color: #334155; 
+
+.app-container {
+    min-height: 100vh;
 }
-@media (max-width: 768px) {
-    .standard-margin {
-        padding: 15px;
-    }
+
+/* ==========================================================================
+   2. TOP HERO SECTION & PROFILE CARDS
+   ========================================================================== */
+.hero-section {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    padding: 35px 40px;
+    border-radius: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
 }
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-title h1 { 
+    font-size: 2.2rem; 
+    font-weight: 800; 
+    letter-spacing: -0.5px; 
+}
+
+.header-title p { 
+    font-size: 1rem; 
+    opacity: 0.8; 
+}
+
+.header-icons { 
+    display: flex; 
+    gap: 20px; 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+}
+
+.icon-badge { 
+    position: relative; 
+}
+
+.badge { 
+    position: absolute; 
+    top: -5px; 
+    right: -5px; 
+    background: #ef4444; 
+    color: white; 
+    font-size: 0.7rem; 
+    padding: 2px 6px; 
+    border-radius: 10px; 
+}
+
+.welcome-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px 35px;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+}
+
+.welcome-text h2 { font-size: 1.8rem; margin-bottom: 6px; }
+.welcome-text p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 8px; }
+.welcome-text strong { font-weight: 700; font-size: 1.1rem; }
+
+.heart-avatar { 
+    font-size: 3rem; 
+    background: white; 
+    width: 75px; 
+    height: 75px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    border-radius: 50%; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+
+/* ==========================================================================
+   3. PC DASHBOARD GRID LAYOUT (TILES SPREAD SIDE-BY-SIDE)
+   ========================================================================== */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+}
+
+.grid-card {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-height: 110px;
+}
+
+.grid-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.icon-purple { background: #f3e8ff; color: #a855f7; }
+.icon-green { background: #dcfce7; color: #22c55e; }
+.icon-yellow { background: #fef9c3; color: #eab308; }
+.icon-orange { background: #ffedd5; color: #f97316; }
+
+.card-info { flex: 1; }
+.card-info h3 { font-size: 1.15rem; color: #1e293b; font-weight: 700; margin-bottom: 4px; }
+.card-info p { font-size: 0.9rem; color: #64748b; line-height: 1.4; }
+.arrow { font-size: 1.6rem; color: #cbd5e1; }
+
+/* ==========================================================================
+   4. MODALS OVERLAY STRUCTURAL CANVAS
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000; opacity: 1; transition: opacity 0.2s;
+}
+.modal-overlay.hidden { display: none !important; opacity: 0; }
+
+.modal-content {
+    background: white; width: 90%; max-width: 550px;
+    border-radius: 24px; padding: 28px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h3 { font-size: 1.35rem; font-weight: 800; color: #0f172a; }
+.close-btn { font-size: 1.6rem; color: #94a3b8; cursor: pointer; }
+
+/* ==========================================================================
+   5. RELAXATION CENTER CORE OBJECT VISUALS
+   ========================================================================== */
+.center-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.breathing-subtitle { font-size: 0.95rem; margin-bottom: 10px; color: #475569; }
+.breathing-circle-wrapper { width: 150px; height: 150px; display: flex; justify-content: center; align-items: center; margin: 15px 0; }
+.breathing-circle { width: 70px; height: 70px; background: radial-gradient(circle, #4ade80 0%, #22c55e 100%); border-radius: 50%; transition: width 4s ease-in-out, height 4s ease-in-out; }
+.breathing-circle.inhale { width: 140px; height: 140px; box-shadow: 0 0 30px rgba(34, 197, 94, 0.6); }
+.add-med-btn { width: 100%; background: #2563eb; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; font-size: 0.95rem; cursor: pointer; margin-top: 5px; }
+
+/* ==========================================================================
+   6. MEDICAL & ALARM OVERLAY WINDOW SETUP (SYSTEM ALARMS)
+   ========================================================================== */
+.alarm-style .urgent-card { text-align: center; border: 3px solid #ef4444; background: #fff5f5; max-width: 420px; animation: urgent-pulse 2s infinite alternate; }
+.alarm-style h2 { font-size: 1.4rem; font-weight: 800; color: #991b1b; margin-bottom: 5px; }
+.alarm-style h3 { font-size: 1.1rem; color: #1e293b; margin-bottom: 4px; }
+.alarm-style p { font-size: 0.85rem; color: #64748b; }
+
+.alarm-animation-icon { 
+    font-size: 3.5rem; 
+    animation: alarm-wobble 0.5s infinite linear; 
+    margin-bottom: 10px; 
+    display: inline-block; 
+    filter: drop-shadow(0 4px 6px rgba(239, 68, 68, 0.3));
+}
+
+.alarm-action-buttons { display: flex; gap: 10px; margin-top: 15px; width: 100%; }
+.take-med-btn { flex: 1; background: #22c55e; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+.snooze-med-btn { flex: 1; background: #64748b; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+
+/* Audio Waves Indicator Elements */
+.audio-visual-wave { display: flex; justify-content: center; align-items: center; gap: 4px; margin: 12px 0; height: 30px; }
+.audio-bar { width: 4px; height: 10px; background: #ef4444; border-radius: 2px; animation: bar-bounce 0.6s infinite alternate ease-in-out; }
+.audio-bar:nth-child(2) { animation-delay: 0.15s; background: #f43f5e; }
+.audio-bar:nth-child(3) { animation-delay: 0.3s; background: #3b82f6; }
+.audio-bar:nth-child(4) { animation-delay: 0.45s; background: #10b981; }
+
+/* ==========================================================================
+   7. INTERACTIVE MEDITATION EXERCISES & SOUND CONTROLS
+   ========================================================================== */
+.meditation-box-wrapper { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 20px; padding: 24px; text-align: center; margin-top: 15px; width: 100%; }
+.meditation-timer-display { font-size: 2.5rem; font-weight: 800; color: #16a34a; font-family: monospace; margin: 10px 0; }
+.sound-track-selector { display: flex; gap: 8px; justify-content: center; margin: 15px 0; width: 100%; }
+
+.ambient-btn {
+    background: white; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; color: #1e293b;
+}
+.ambient-btn.playing { background: #dcfce7; border-color: #22c55e; color: #15803d; font-weight: bold; box-shadow: 0 2px 8px rgba(34, 197, 94, 0.2); }
+
+/* ==========================================================================
+   8. EXERCISE ANIMATION GUIDES (WALKTHROUGH POPUPS)
+   ========================================================================== */
+.exercise-guide-container { display: flex; flex-direction: column; align-items: center; padding: 10px; width: 100%; }
+.guide-illustration-box {
+    width: 100%; max-width: 320px; height: 200px; background: #f1f5f9; border-radius: 16px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; border: 1px solid #e2e8f0; margin-top: 15px;
+}
+
+/* Vector Avatar for Workouts */
+.avatar-body { width: 50px; height: 80px; background: #3b82f6; border-radius: 25px; position: relative; transform-origin: bottom center; }
+.avatar-head { width: 34px; height: 34px; background: #fed7aa; border-radius: 50%; position: absolute; top: -40px; left: 8px; }
+
+/* Dynamic Animation Configurations per Exercise Mode */
+.guide-illustration-box[data-exercise="squat"] .avatar-body { animation: guide-squat-anim 3s infinite ease-in-out; }
+.guide-illustration-box[data-exercise="stretch"] .avatar-body { animation: guide-stretch-anim 4s infinite ease-in-out; }
+.guide-illustration-box[data-exercise="breathing"] .avatar-body { animation: guide-breathe-anim 5s infinite ease-in-out; }
+
+/* ==========================================================================
+   9. NOTIFICATIONS DROPDOWN ENGINE OVERLAYS
+   ========================================================================== */
+.dropdown-box { position: absolute; top: 70px; right: 30px; background: white; border: 1px solid #cbd5e1; border-radius: 12px; width: 280px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 101; font-size: 0.85rem; }
+.dropdown-header { display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 6px; font-weight: bold; color: #0f172a; }
+.dropdown-header button { background: none; border: none; color: #2563eb; cursor: pointer; font-weight: bold; }
+.dropdown-item { padding: 6px; border-radius: 6px; line-height: 1.3; color: #475569; }
+.active-item { background: #eff6ff; color: #1e40af; }
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   10. SYSTEM KEYFRAME ARRAYS (ANIMATIONS DRIVERS)
+   ========================================================================== */
+@keyframes alarm-wobble {
+    0% { transform: rotate(0deg) scale(1); }
+    15% { transform: rotate(-12deg) scale(1.08); }
+    30% { transform: rotate(10deg) scale(1.08); }
+    45% { transform: rotate(-10deg) scale(1.08); }
+    60% { transform: rotate(8deg) scale(1.08); }
+    75% { transform: rotate(-8deg) scale(1.08); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+@keyframes urgent-pulse {
+    from { box-shadow: 0 0 0px rgba(239, 68, 68, 0); border-color: #ef4444; }
+    to { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); border-color: #b91c1c; }
+}
+@keyframes bar-bounce {
+    from { height: 6px; }
+    to { height: 26px; }
+}
+@keyframes guide-squat-anim {
+    0%, 100% { transform: scaleY(1) translateY(0); }
+    50% { transform: scaleY(0.65) translateY(24px); background: #1d4ed8; }
+}
+@keyframes guide-stretch-anim {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+}
+@keyframes guide-breathe-anim {
+    0%, 100% { transform: scale(0.9); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; background: #10b981; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   11. DARK THEME CONTRAST STYLES TRANSITION MATRICES
+   ========================================================================== */
+.dark-theme { background-color: #0f172a; color: #f1f5f9; }
+.dark-theme .grid-card, .dark-theme .modal-content, .dark-theme .ambient-btn { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
+.dark-theme .card-info h3, .dark-theme .modal-header h3, .dark-theme .dropdown-header { color: white; }
+.dark-theme .game-sandbox-stage, .dark-theme .dropdown-box, .dark-theme .guide-illustration-box, .dark-theme .meditation-box-wrapper { background-color: #0f172a; border-color: #334155; }
+
+@media (max-width: 768px) { .standard-margin { padding: 15px; } }
