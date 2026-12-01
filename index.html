@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry - Access Portal</title>
+    <link rel="stylesheet" href="index-style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            
+            <div class="auth-header">
+                <div class="app-logo">💙</div>
+                <h1 id="txt-auth-title">Merry</h1>
+                <p id="txt-auth-greeting">Welcome Back!</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button id="tab-login" class="tab-btn active" onclick="switchAuthMode('login')">🔐 Login Options</button>
+                <button id="tab-signup" class="tab-btn" onclick="switchAuthMode('signup')">🟢 Sign Up Section</button>
+            </div>
+
+            <form id="form-login" class="auth-form" onsubmit="handleAuthSubmit(event, 'login')">
+                <div class="input-group">
+                    <label>📧 Email</label>
+                    <input type="email" required placeholder="name@example.com">
+                </div>
+                
+                <div class="input-group">
+                    <label>🔑 Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-pass" required placeholder="••••••••">
+                        <span class="toggle-password" onclick="togglePasswordVisibility('login-pass')">👁️</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-row">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="remember-me">
+                        <span>☑️ Remember Me</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-main-btn btn-blue">🔵 Log In button</button>
+            </form>
+
+            <form id="form-signup" class="auth-form hidden" onsubmit="handleAuthSubmit(event, 'signup')">
+                <div class="input-group">
+                    <label>👤 Full Name</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+
+                <div class="input-group">
+                    <label>📧 Email</label>
+                    <input type="email" required placeholder="name@example.com">
+                </div>
+                
+                <div class="input-group">
+                    <label>🔑 Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="signup-pass" required placeholder="••••••••">
+                        <span class="toggle-password" onclick="togglePasswordVisibility('signup-pass')">👁️</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>🔑 Confirm Password</label>
+                    <input type="password" id="signup-confirm" required placeholder="••••••••">
+                </div>
+
+                <div class="input-group">
+                    <label>📋 Account Type:</label>
+                    <div class="role-selector-box">
+                        <label class="role-card">
+                            <input type="radio" name="account-type" value="user" checked>
+                            <div class="role-design"><span>👤 User</span></div>
+                        </label>
+                        <label class="role-card">
+                            <input type="radio" name="account-type" value="caregiver">
+                            <div class="role-design"><span>👨‍👩‍👧 Caregiver</span></div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-main-btn btn-green">🟢 Create Account button</button>
+            </form>
+
+            <hr class="divider">
+
+            <div class="quick-access-zone">
+                <button class="quick-btn btn-guest" onclick="continueAsGuest()">🔵 Continue as Guest</button>
+                
+                <div class="utility-row">
+                    <button class="quick-btn" onclick="toggleUtilityDropdown('lang-menu')">🌍 Change Language</button>
+                    <button class="quick-btn" onclick="toggleUtilityDropdown('access-menu')">♿ Accessibility Options</button>
+                </div>
+
+                <div id="lang-menu" class="utility-dropdown hidden">
+                    <button onclick="setAuthLanguage('en')">English</button>
+                    <button onclick="setAuthLanguage('am')">አማርኛ</button>
+                    <button onclick="setAuthLanguage('om')">Afaan Oromoo</button>
+                    <button onclick="setAuthLanguage('ti')">ትግርኛ</button>
+                </div>
+
+                <div id="access-menu" class="utility-dropdown hidden">
+                    <button onclick="toggleAccessibilityFeature('tts')">🔊 Text-to-Speech</button>
+                    <button onclick="toggleAccessibilityFeature('text')">🔤 Large Text</button>
+                    <button onclick="toggleAccessibilityFeature('dark')">🌙 Dark Mode</button>
+                    <button onclick="toggleAccessibilityFeature('vibe')">📳 Vibration On/Off</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="index-script.js"></script>
+</body>
+</html>
