@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* AUTH CARD HOUSING MATRIX */
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-card {
+    background: white;
+    padding: 35px 30px;
+    border-radius: 28px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.app-logo {
+    width: 65px;
+    height: 65px;
+    background: #eff6ff;
+    border-radius: 20px;
+    font-size: 2.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 12px;
+    box-shadow: 0 4px 12px rgba(59,130,246,0.1);
+}
+
+.auth-header h1 { font-size: 2rem; font-weight: 800; color: #1e293b; }
+.auth-header p { font-size: 1.1rem; color: #64748b; margin-top: 4px; font-weight: 600; }
+
+/* SEGMENTED TAB HEADER NAVIGATION BUTTON TILES */
+.auth-tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+.tab-btn.active {
+    background: white;
+    color: #1e293b;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+/* FORMS STRUCTURAL SUBCOMPONENTS layout styles */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.auth-form.hidden { display: none !important; }
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.input-group label { font-size: 0.88rem; font-weight: 700; color: #475569; }
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+.input-group input:focus { border-color: #3b82f6; }
+
+/* EYE BUTTON WRAPPER */
+.password-wrapper { position: relative; width: 100%; }
+.toggle-password {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    cursor: pointer; user-select: none; font-size: 1.1rem;
+}
+
+.checkbox-row { margin: 4px 0; }
+.custom-checkbox { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: #475569; cursor: pointer; }
+
+/* ACCOUNT SWITCH MATRICES RADIO LAYOUT BUTTONS */
+.role-selector-box {
+    display: flex; gap: 12px; margin-top: 4px;
+}
+.role-card { flex: 1; cursor: pointer; }
+.role-card input { display: none; }
+.role-design {
+    background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; text-align: center;
+    border-radius: 12px; font-weight: 700; font-size: 0.9rem; transition: all 0.2s; color: #475569;
+}
+.role-card input:checked + .role-design {
+    background: #f0fdf4; border-color: #22c55e; color: #166534; box-shadow: 0 0 10px rgba(34,197,150,0.1);
+}
+
+/* ACCENT CONTROL ACCESS COMMAND INTERFACE PIECE BUTTON CLASSES */
+.auth-main-btn {
+    width: 100%; border: none; padding: 14px; border-radius: 12px;
+    font-size: 1rem; font-weight: 700; color: white; cursor: pointer; margin-top: 8px;
+}
+.btn-blue { background: #2563eb; }
+.btn-green { background: #10b981; }
+
+.divider { border: 0; height: 1px; background: #e2e8f0; margin: 24px 0; }
+
+/* ACCESSIBILITY UTILITY POPUP ELEMENT GROUPS BLOCK */
+.quick-access-zone { display: flex; flex-direction: column; gap: 12px; }
+.quick-btn {
+    width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; padding: 11px;
+    border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #475569; cursor: pointer; transition: all 0.2s;
+}
+.quick-btn:hover { background: #f1f5f9; }
+.btn-guest { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+
+.utility-row { display: flex; gap: 12px; }
+
+.utility-dropdown {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+.utility-dropdown.hidden { display: none !important; }
+.utility-dropdown button {
+    background: white; border: 1px solid #e2e8f0; padding: 8px; border-radius: 8px;
+    font-weight: 600; font-size: 0.8rem; cursor: pointer; color: #334155;
+}
+
+/* GLOBAL RUNTIME ACCESSIBILITY OVERRIDES CLASSES */
+.accessibility-large-text * { font-size: 112% !important; }
+.accessibility-dark-mode { background-color: #0f172a !important; color: #f8fafc !important; }
+.accessibility-dark-mode .auth-card { background: #1e293b !important; border-color: #334155 !important; }
+.accessibility-dark-mode .auth-header h1, 
+.accessibility-dark-mode .input-group label { color: white !important; }
+.accessibility-dark-mode .auth-tabs { background: #334155 !important; }
+.accessibility-dark-mode .tab-btn.active { background: #1e293b !important; color: white !important; }
+.accessibility-dark-mode input { background: #334155 !important; border-color: #475569 !important; color: white !important; }
+.accessibility-dark-mode .role-design, 
+.accessibility-dark-mode .quick-btn { background: #334155 !important; border-color: #475569 !important; color: #cbd5e1 !important; }
