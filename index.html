@@ -3,118 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry - Access Portal</title>
-    <link rel="stylesheet" href="index-style.css">
+    <title>MindBuddy - Care Reminder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px; /* Ensures it looks like a phone app container on desktop */
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #4a90e2;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #4a90e2;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #357abd;
+        }
+
+        .toggle-text {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .toggle-text a {
+            color: #4a90e2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Hidden class for toggling between login and signup */
+        .hidden {
+            display: none;
+		}
+    </style>
 </head>
 <body>
 
-    <div class="auth-container">
-        <div class="auth-card">
-            
-            <div class="auth-header">
-                <div class="app-logo">💙</div>
-                <h1 id="txt-auth-title">Merry</h1>
-                <p id="txt-auth-greeting">Welcome Back!</p>
-            </div>
-
-            <div class="auth-tabs">
-                <button id="tab-login" class="tab-btn active" onclick="switchAuthMode('login')">🔐 Login Options</button>
-                <button id="tab-signup" class="tab-btn" onclick="switchAuthMode('signup')">🟢 Sign Up Section</button>
-            </div>
-
-            <form id="form-login" class="auth-form" onsubmit="handleAuthSubmit(event, 'login')">
-                <div class="input-group">
-                    <label>📧 Email</label>
-                    <input type="email" required placeholder="name@example.com">
-                </div>
-                
-                <div class="input-group">
-                    <label>🔑 Password</label>
-                    <div class="password-wrapper">
-                        <input type="password" id="login-pass" required placeholder="••••••••">
-                        <span class="toggle-password" onclick="togglePasswordVisibility('login-pass')">👁️</span>
-                    </div>
-                </div>
-
-                <div class="checkbox-row">
-                    <label class="custom-checkbox">
-                        <input type="checkbox" id="remember-me">
-                        <span>☑️ Remember Me</span>
-                    </label>
-                </div>
-
-                <button type="submit" class="auth-main-btn btn-blue">🔵 Log In button</button>
-            </form>
-
-            <form id="form-signup" class="auth-form hidden" onsubmit="handleAuthSubmit(event, 'signup')">
-                <div class="input-group">
-                    <label>👤 Full Name</label>
-                    <input type="text" required placeholder="John Doe">
-                </div>
-
-                <div class="input-group">
-                    <label>📧 Email</label>
-                    <input type="email" required placeholder="name@example.com">
-                </div>
-                
-                <div class="input-group">
-                    <label>🔑 Password</label>
-                    <div class="password-wrapper">
-                        <input type="password" id="signup-pass" required placeholder="••••••••">
-                        <span class="toggle-password" onclick="togglePasswordVisibility('signup-pass')">👁️</span>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <label>🔑 Confirm Password</label>
-                    <input type="password" id="signup-confirm" required placeholder="••••••••">
-                </div>
-
-                <div class="input-group">
-                    <label>📋 Account Type:</label>
-                    <div class="role-selector-box">
-                        <label class="role-card">
-                            <input type="radio" name="account-type" value="user" checked>
-                            <div class="role-design"><span>👤 User</span></div>
-                        </label>
-                        <label class="role-card">
-                            <input type="radio" name="account-type" value="caregiver">
-                            <div class="role-design"><span>👨‍👩‍👧 Caregiver</span></div>
-                        </label>
-                    </div>
-                </div>
-
-                <button type="submit" class="auth-main-btn btn-green">🟢 Create Account button</button>
-            </form>
-
-            <hr class="divider">
-
-            <div class="quick-access-zone">
-                <button class="quick-btn btn-guest" onclick="continueAsGuest()">🔵 Continue as Guest</button>
-                
-                <div class="utility-row">
-                    <button class="quick-btn" onclick="toggleUtilityDropdown('lang-menu')">🌍 Change Language</button>
-                    <button class="quick-btn" onclick="toggleUtilityDropdown('access-menu')">♿ Accessibility Options</button>
-                </div>
-
-                <div id="lang-menu" class="utility-dropdown hidden">
-                    <button onclick="setAuthLanguage('en')">English</button>
-                    <button onclick="setAuthLanguage('am')">አማርኛ</button>
-                    <button onclick="setAuthLanguage('om')">Afaan Oromoo</button>
-                    <button onclick="setAuthLanguage('ti')">ትግርኛ</button>
-                </div>
-
-                <div id="access-menu" class="utility-dropdown hidden">
-                    <button onclick="toggleAccessibilityFeature('tts')">🔊 Text-to-Speech</button>
-                    <button onclick="toggleAccessibilityFeature('text')">🔤 Large Text</button>
-                    <button onclick="toggleAccessibilityFeature('dark')">🌙 Dark Mode</button>
-                    <button onclick="toggleAccessibilityFeature('vibe')">📳 Vibration On/Off</button>
-                </div>
-            </div>
-
+<div class="auth-container">
+    <div class="logo">🧠✨</div>
+    
+    <div id="login-form">
+        <h2>Welcome Back</h2>
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email">
         </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password">
+        </div>
+        <button class="btn" onclick="login()">Log In</button>
+        <p class="toggle-text">New here? <a href="#" onclick="toggleAuth()">Create an account</a></p>
     </div>
 
-    <script src="index-script.js"></script>
+    <div id="signup-form" class="hidden">
+        <h2>Create Profile</h2>
+        <div class="input-group">
+            <label>Name</label>
+            <input type="text" id="user-name" placeholder="What should we call you?">
+        </div>
+        <div class="input-group">
+            <label>Age</label>
+            <input type="number" id="user-age" placeholder="Your age">
+        </div>
+        <div class="input-group">
+            <label>Main Focus / Challenge</label>
+            <select id="user-condition">
+                <option value="memory">Memory Reminders</option>
+                <option value="autism">Autism / Routine Support</option>
+                <option value="mental-health">Mental Health Support</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Medicine Name</label>
+            <input type="text" id="med-name" placeholder="e.g., Vitamin D">
+        </div>
+        <div class="input-group">
+            <label>Reminder Time</label>
+            <input type="time" id="med-time">
+        </div>
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="Choose an email">
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Create a password">
+        </div>
+        <button class="btn" onclick="signup()">Start My Journey</button>
+        <p class="toggle-text">Already have an account? <a href="#" onclick="toggleAuth()">Log In</a></p>
+    </div>
+</div>
+
+<script>
+    function toggleAuth() {
+        document.getElementById('login-form').classList.toggle('hidden');
+        document.getElementById('signup-form').classList.toggle('hidden');
+    }
+
+    function login() {
+        alert("Authentication system connecting soon! Moving to main dashboard demo...");
+        // Here we will later route to the game dashboard page
+    }
+
+    function signup() {
+        const name = document.getElementById('user-name').value;
+        const med = document.getElementById('med-name').value;
+        const time = document.getElementById('med-time').value;
+        
+        alert(`Account created for ${name}! We will remind you to take your ${med} at ${time}.`);
+        // Here we will save data to the database
+    }
+</script>
+
 </body>
 </html>
