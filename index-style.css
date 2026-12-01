@@ -5,6 +5,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+/* RESPONSIVE FULL CONTAINER WRAPPER */
 body {
     background-color: #f1f5f9;
     color: #1e293b;
@@ -12,19 +13,26 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    width: 100vw;
     padding: 20px;
+    overflow-x: hidden;
     transition: background-color 0.3s, color 0.3s;
 }
 
 .auth-container {
     width: 100%;
-    max-width: 440px;
+    max-width: 460px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: max-width 0.3s ease;
 }
 
 .auth-card {
     background: white;
     padding: 35px 30px;
     border-radius: 28px;
+    width: 100%;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
     border: 1px solid #e2e8f0;
 }
@@ -62,7 +70,7 @@ body {
     flex: 1;
     border: none;
     background: transparent;
-    padding: 10px;
+    padding: 12px 10px;
     font-size: 0.88rem;
     font-weight: 700;
     color: #64748b;
@@ -92,7 +100,7 @@ body {
 .input-group label { font-size: 0.88rem; font-weight: 700; color: #475569; }
 .input-group input {
     width: 100%;
-    padding: 12px;
+    padding: 14px;
     border: 1px solid #cbd5e1;
     border-radius: 12px;
     outline: none;
@@ -103,7 +111,7 @@ body {
 .password-wrapper { position: relative; width: 100%; }
 .toggle-password {
     position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
-    cursor: pointer; user-select: none;
+    cursor: pointer; user-select: none; z-index: 10;
 }
 
 .checkbox-row { margin: 4px 0; }
@@ -155,3 +163,41 @@ body {
 .accessibility-dark-mode .tab-btn.active { background: #1e293b !important; color: white !important; }
 .accessibility-dark-mode input { background: #334155 !important; border-color: #475569 !important; color: white !important; }
 .accessibility-dark-mode .role-design, .accessibility-dark-mode .quick-btn { background: #334155 !important; border-color: #475569 !important; color: #cbd5e1 !important; }
+
+/* ==========================================================================
+   📱 RESPONSIVE ADAPTATIONS: SMARTPHONE VS FULL-SCREEN PC ENGINE
+   ========================================================================== */
+
+/* PC DESIGN PROFILES (WIDESCREENS) */
+@media (min-width: 1024px) {
+    body {
+        background-color: #f8fafc;
+        padding: 0;
+    }
+    .auth-container {
+        max-width: 100vw;
+        width: 100vw;
+        height: 100vh;
+    }
+    .auth-card {
+        max-width: 500px;
+        border-radius: 32px;
+        padding: 45px 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* SMARTPHONE INTERFACES (MOBILE) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        align-items: flex-end; /* Snaps beautifully to the mobile bottom view */
+    }
+    .auth-card {
+        padding: 24px 20px;
+        border-radius: 24px;
+    }
+    .utility-dropdown {
+        grid-template-columns: 1fr; /* Stack options neatly vertically */
+    }
+}
