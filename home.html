@@ -72,6 +72,15 @@
                     <div class="arrow">›</div>
                 </div>
 
+                <div class="grid-card" onclick="openAiAssistant()">
+                    <div class="card-icon" style="background:#f5f3ff;">🤖</div>
+                    <div class="card-info">
+                        <h3 id="menu-ai-title">AI Health Assistant</h3>
+                        <p id="menu-ai-desc">Chat with Merry AI about your health queries</p>
+                    </div>
+                    <div class="arrow">›</div>
+                </div>
+
                 <div class="grid-card" onclick="openGamesZone()">
                     <div class="card-icon icon-dark">🎮</div>
                     <div class="card-info">
@@ -117,7 +126,7 @@
                         <button class="sport-pick-btn" onclick="triggerSportAnimation('Side Planks', '📐')">13. Side Planks</button>
                         <button class="sport-pick-btn" onclick="triggerSportAnimation('Supermans', '🦸‍♂️')">14. Supermans</button>
                         <button class="sport-pick-btn" onclick="triggerSportAnimation('Tricep Dips', '🪟')">15. Tricep Dips</button>
-                        <button class="sport-pick-btn" onclick="RussianTwists('Russian Twists', '🌪️')">16. Russian Twists</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Russian Twists', '🌪️')">16. Russian Twists</button>
                         <button class="sport-pick-btn" onclick="triggerSportAnimation('Calf Raises', '🩰')">17. Calf Raises</button>
                         <button class="sport-pick-btn" onclick="triggerSportAnimation('Butt Kicks', '👟')">18. Butt Kicks</button>
                         <button class="sport-pick-btn" onclick="triggerSportAnimation('Shadow Boxing', '🥊')">19. Shadow Boxing</button>
@@ -219,6 +228,22 @@
                 </div>
                 <p id="breath-text" style="font-weight:bold; margin-bottom:15px; color:#475569;">Ready when you are!</p>
                 <button class="add-med-btn" id="breath-btn" onclick="toggleBreathingGuide()">Start Breathing Exercise</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ai-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="pop-ai-header">🤖 Merry AI Assistant</h3>
+                <span class="close-btn" onclick="closeAiAssistant()">&times;</span>
+            </div>
+            <div class="ai-chat-body" id="ai-chat-box" style="height: 250px; overflow-y: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 0.9rem;">
+                <div style="color: #2563eb; margin-bottom: 8px;"><strong>Merry AI:</strong> Hello! How can I help you manage your health routines today?</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="ai-user-input" placeholder="Ask a health question..." style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                <button class="add-med-btn" style="width: auto; margin-top: 0; padding: 10px 16px;" onclick="sendAiMessage()">Send</button>
             </div>
         </div>
     </div>
