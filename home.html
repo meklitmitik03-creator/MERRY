@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Dashboard</title>
+    <link rel="stylesheet" href="home-style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="standard-margin">
+
+            <div class="hero-section">
+                <div class="app-header">
+                    <div class="header-title">
+                        <h1 id="txt-app-name">Merry</h1>
+                        <p id="txt-app-tagline">Your Health, Our Priority</p>
+                    </div>
+                    <div class="header-icons">
+                        <div class="icon-badge" onclick="toggleNotifications(event)">
+                            🔔<span class="badge" id="notif-badge">2</span>
+                        </div>
+                        <div onclick="toggleSettings()" style="cursor: pointer;">⚙️</div>
+                    </div>
+                </div>
+
+                <div class="welcome-card">
+                    <div class="welcome-text">
+                        <h2 id="txt-welcome-greet">Good Morning! 👋</h2>
+                        <p id="txt-welcome-sub">Take care of yourself today.</p>
+                        <strong id="txt-welcome-motivate">You are important!</strong>
+                    </div>
+                    <div class="heart-avatar">💙</div>
+                </div>
+            </div>
+
+            <div id="notification-dropdown" class="dropdown-box hidden">
+                <div class="dropdown-header">
+                    <span id="txt-notif-title">Notifications</span>
+                    <button onclick="toggleNotifications(event)">✕</button>
+                </div>
+                <div class="dropdown-item active-item" id="txt-notif-item">💊 Double check your morning prescription schedules!</div>
+            </div>
+
+            <div class="features-grid">
+                
+                <div class="grid-card" onclick="openMedicineManager()">
+                    <div class="card-icon icon-pink">💊</div>
+                    <div class="card-info">
+                        <h3 id="menu-med-title">Medicine Reminder</h3>
+                        <p id="menu-med-desc">Set reminders and never miss a dose</p>
+                    </div>
+                    <div class="arrow">›</div>
+                </div>
+
+                <div class="grid-card" onclick="openSportManager()">
+                    <div class="card-icon icon-pink" style="background:#eff6ff;">🏃‍♂️</div>
+                    <div class="card-info">
+                        <h3 id="menu-sport-title">Fitness & Wellbeing Hub</h3>
+                        <p id="menu-sport-desc">Morning sports, step tracking, and reminders</p>
+                    </div>
+                    <div class="arrow">›</div>
+                </div>
+
+                <div class="grid-card" onclick="openRelaxationCenter()">
+                    <div class="card-icon icon-green">🧘‍♂️</div>
+                    <div class="card-info">
+                        <h3 id="menu-relax-title">Relaxation Center</h3>
+                        <p id="menu-relax-desc">Calm your mind, relax your body</p>
+                    </div>
+                    <div class="arrow">›</div>
+                </div>
+
+                <div class="grid-card" onclick="openGamesZone()">
+                    <div class="card-icon icon-dark">🎮</div>
+                    <div class="card-info">
+                        <h3 id="menu-games-title">Games Zone</h3>
+                        <p id="menu-games-desc">Play 5 games with 50 levels each</p>
+                    </div>
+                    <div class="arrow">›</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="sport-modal" class="modal-overlay hidden">
+        <div class="modal-content wide-modal">
+            <div class="modal-header">
+                <h3 id="pop-sport-header">Fitness & Wellbeing Hub</h3>
+                <span class="close-btn" onclick="closeSportManager()">&times;</span>
+            </div>
+            <div class="modal-scroll-body">
+                
+                <div class="sport-section-block">
+                    <h4 class="section-sub-title">☀️ Morning Sport Hub (20 Workouts)</h4>
+                    <div class="sport-video-display">
+                        <div id="sport-animation-screen" class="animation-screen-placeholder">
+                            <div class="animated-avatar-element" id="avatar-sprite">🏋️‍♂️</div>
+                        </div>
+                        <p id="sport-instruction-text" class="instruction-label">Select a workout routine below to begin training!</p>
+                    </div>
+                    <div class="sports-directory-grid">
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Jumping Jacks', '🏃‍♂️💨')">1. Jumping Jacks</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Push-Ups', '💪')">2. Push-Ups</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Squats', '🏋️‍♀️')">3. Squats</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Lunges', '🧎‍♂️')">4. Lunges</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Plank Hold', '🪵')">5. Plank Hold</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Burpees', '🦘')">6. Burpees</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('High Knees', '🏃')">7. High Knees</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Bicycle Crunches', '🚴')">8. Bicycle Crunches</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Mountain Climbers', '🧗')">9. Mountain Climbers</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Glute Bridges', '🌉')">10. Glute Bridges</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Wall Sit', '🪑')">11. Wall Sit</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Arm Circles', '🔄')">12. Arm Circles</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Side Planks', '📐')">13. Side Planks</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Supermans', '🦸‍♂️')">14. Supermans</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Tricep Dips', '🪟')">15. Tricep Dips</button>
+                        <button class="sport-pick-btn" onclick="RussianTwists('Russian Twists', '🌪️')">16. Russian Twists</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Calf Raises', '🩰')">17. Calf Raises</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Butt Kicks', '👟')">18. Butt Kicks</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Shadow Boxing', '🥊')">19. Shadow Boxing</button>
+                        <button class="sport-pick-btn" onclick="triggerSportAnimation('Yoga Stretch', '🧘')">20. Yoga Stretch</button>
+                    </div>
+                </div>
+
+                <div class="sport-section-block">
+                    <h4 class="section-sub-title">👣 Daily Step Counter Engine</h4>
+                    <div class="step-dashboard-row">
+                        <div class="step-counter-circle">
+                            <span id="lbl-step-count">0</span>
+                            <small>Steps Today</small>
+                        </div>
+                        <div class="step-controls">
+                            <button class="step-action-btn" onclick="incrementStepTracker(500)">+500 Steps Manual</button>
+                            <button class="step-action-btn btn-reset" onclick="resetStepTracker()">Reset Counter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sport-section-block">
+                    <h4 class="section-sub-title">🌆 Evening Walk Custom Alarm Scheduler</h4>
+                    <div class="scheduler-card">
+                        <div class="input-row">
+                            <label>Target Walking Time:</label>
+                            <input type="time" id="walk-alarm-time" value="18:30" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; margin-top:5px;">
+                        </div>
+                        <div class="days-picker-container">
+                            <label style="font-size:0.9rem; font-weight:700; display:block; margin-top:10px;">Repeat Days Pipeline:</label>
+                            <div class="weekday-checkboxes">
+                                <label><input type="checkbox" class="walk-day-select" value="Mon"> Mon</label>
+                                <label><input type="checkbox" class="walk-day-select" value="Tue"> Tue</label>
+                                <label><input type="checkbox" class="walk-day-select" value="Wed"> Wed</label>
+                                <label><input type="checkbox" class="walk-day-select" value="Thu"> Thu</label>
+                                <label><input type="checkbox" class="walk-day-select" value="Fri"> Fri</label>
+                                <label><input type="checkbox" class="walk-day-select" value="Sat"> Sat</label>
+                                <label><input type="checkbox" class="walk-day-select" value="Sun"> Sun</label>
+                            </div>
+                        </div>
+                        <button class="add-med-btn" onclick="saveWalkingAlarmPipeline()">Set Evening Schedule</button>
+                        <div id="walk-schedule-output" class="active-schedules-list" style="margin-top:10px;"></div>
+                    </div>
+                </div>
+
+                <div class="sport-section-block">
+                    <h4 class="section-sub-title">🧘 Balanced Meditation Center</h4>
+                    <div class="meditation-audio-box">
+                        <div class="meditation-sphere" id="meditation-sphere-node">☯️</div>
+                        <p id="lbl-meditation-status" style="font-size:0.9rem; color:#475569; margin-bottom:12px;">Mindful awareness mode initialized.</p>
+                        <div class="sound-track-selector" style="margin-bottom:10px;">
+                            <label style="font-size:0.85rem; font-weight:700;">Select Smooth Audio Frequency:</label>
+                            <select id="meditation-sound-track">
+                                <option value="ocean">Deep Ocean Waves 🌊 (Smooth Low-Fi)</option>
+                                <option value="forest">Zen Forest Bird Rain 🌧️ (Ambient Resonance)</option>
+                                <option value="bell">Tibetan Singing Bowl 🔔 (Harmonic Frequency)</option>
+                            </select>
+                        </div>
+                        <div class="input-row" style="margin-bottom:15px;">
+                            <label style="font-size:0.85rem; font-weight:700;">Meditation Duration Alarm:</label>
+                            <select id="meditation-duration">
+                                <option value="1">1 Minute Session</option>
+                                <option value="5">5 Minute Session</option>
+                                <option value="10">10 Minute Session</option>
+                            </select>
+                        </div>
+                        <button class="add-med-btn bg-emerald" id="btn-meditation-toggle" onclick="toggleMeditationSession()">Begin Zen Meditation</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="medicine-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="pop-med-header">Active Alarms Pipeline</h3>
+                <span class="close-btn" onclick="closeMedicineManager()">&times;</span>
+            </div>
+            <div class="settings-group">
+                <input type="text" id="med-name" placeholder="Medication..." style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #cbd5e1;">
+                <input type="time" id="med-alarm-time" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #cbd5e1;">
+                <button class="add-med-btn" id="btn-save-med" onclick="addNewMedicine()">Save Alarm Tracker</button>
+            </div>
+            <div id="active-med-list" class="med-list-container"></div>
+        </div>
+    </div>
+
+    <div id="relaxation-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="pop-relax-header">Core Relaxation Space</h3>
+                <span class="close-btn" onclick="closeRelaxationCenter()">&times;</span>
+            </div>
+            <div class="center-content">
+                <div class="breathing-circle-wrapper">
+                    <div id="breathing-bubble" class="breathing-circle"></div>
+                </div>
+                <p id="breath-text" style="font-weight:bold; margin-bottom:15px; color:#475569;">Ready when you are!</p>
+                <button class="add-med-btn" id="breath-btn" onclick="toggleBreathingGuide()">Start Breathing Exercise</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="games-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="pop-games-header">Arcade Zone</h3>
+                <span class="close-btn" onclick="closeGamesZone()">&times;</span>
+            </div>
+            <p style="text-align:center; color:#64748b; padding:20px;" id="pop-games-body">System game modules are running smoothly. Select level inside matrix panels!</p>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="pop-settings-header">Preference Configurations</h3>
+                <span class="close-btn" onclick="toggleSettings()">&times;</span>
+            </div>
+            <div class="settings-group">
+                <div class="setting-row">
+                    <label id="lbl-lang-select" style="font-weight:600; color:#334155;">System Language</label>
+                    <select id="app-language-selector" onchange="changeAppLanguage(this.value)" style="width:55%; padding:8px; border-radius:10px; font-weight:bold; border:1px solid #cbd5e1; outline:none;">
+                        <option value="en">English</option>
+                        <option value="am">አማርኛ (Amharic)</option>
+                        <option value="om">Afaan Oromoo</option>
+                        <option value="ti">ትግርኛ (Tigrinya)</option>
+                    </select>
+                </div>
+            </div>
+            <button class="add-med-btn" id="btn-close-settings" onclick="toggleSettings()">Close Preferences</button>
+        </div>
+    </div>
+
+    <script src="home-script.js"></script>
+</body>
+</html>
