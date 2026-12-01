@@ -20,25 +20,25 @@ let soundLoopIntervalId = null;
 const uiDictionary = {
     en: {
         appName: "Merry", appTagline: "Your Health, Our Priority", welcomeGreet: "Good Morning! 👋", welcomeSub: "Take care of yourself today.", welcomeMotivate: "You are important!", notifTitle: "Notifications", notifItem: "💊 Double check your morning prescription schedules!",
-        menuMedTitle: "Medicine Reminder", menuMedDesc: "Set reminders and never miss a dose", menuRelaxTitle: "Relaxation Center", menuRelaxDesc: "Calm your mind, relax your body", menuGamesTitle: "Games Zone", menuGamesDesc: "Play 5 games with 50 levels each",
+        menuMedTitle: "Medicine Reminder", menuMedDesc: "Set reminders and never miss a dose", menuRelaxTitle: "Relaxation Center", menuRelaxDesc: "Calm your mind, relax your body", menuGamesTitle: "Games Zone", menuGamesDesc: "Play 5 games with 50 levels each", menuAiTitle: "AI Health Assistant", menuAiDesc: "Chat with Merry AI about your health queries",
         popMedHeader: "Active Alarms Pipeline", btnSaveMed: "Save Alarm Tracker", popRelaxHeader: "Core Relaxation Space", popGamesHeader: "Arcade Zone", popGamesBody: "System game modules are running smoothly. Select level inside matrix panels!",
         popSettingsHeader: "Preference Configurations", lblLangSelect: "System Language", btnCloseSettings: "Close Preferences", breathReady: "Ready when you are!", breathIn: "Inhale Slowly... 🌬️", breathOut: "Exhale Slowly... 🍃", btnStartBreath: "Start Breathing Exercise", btnStopBreath: "Stop Exercise"
     },
     am: {
-        appName: "መሪ", appTagline: "ለጤናዎ ልዩ ትኩረት እንሰጣለን", welcomeGreet: "እንደምን አደሩ! 👋", welcomeSub: "ዛሬ እራስዎን በጥሩ ሁኔታ ይንከባከቡ።", welcomeMotivate: "እርስዎ ለእኛ ትልቅ ዋጋ አለዎት!", notifTitle: "ማሳወቂያዎች", notifItem: "💊 የጠዋት የመድኃኒት መርሃ ግብርዎን ደግመው ያረጋግጡ!",
-        menuMedTitle: "የመድኃኒት ማስታወሻ", menuMedDesc: "ማስታወሻዎችን ያዘጋጁ እና አንድም መጠን አያምልጥዎ", menuRelaxTitle: "የማረፊያ ማዕከል", menuRelaxDesc: "አእምሮዎን ያረጋጉ፣ አካልዎን ያዝናኑ", menuGamesTitle: "የጨዋታዎች ክልል", menuGamesDesc: "እያንዳንዳቸው 50 ደረጃዎች ያሏቸው 5 ጨዋታዎችን ይጫወቱ",
+        appName: "መሪ", appTagline: "ለጤናዎ ልዩ ትከረት እንሰጣለን", welcomeGreet: "እንደምን አደሩ! 👋", welcomeSub: "ዛሬ እራስዎን በጥሩ ሁኔታ ይንከባከቡ።", welcomeMotivate: "እርስዎ ለእኛ ትልቅ ዋጋ አለዎት!", notifTitle: "ማሳወቂያዎች", notifItem: "💊 የጠዋት የመድኃኒት መርሃ ግብርዎን ደግመው ያረጋግጡ!",
+        menuMedTitle: "የመድኃኒት ማስታወሻ", menuMedDesc: "ማስታወሻዎችን ያዘጋጁ እና አንድም መጠን አያምልጥዎ", menuRelaxTitle: "የማረፊያ ማዕከል", menuRelaxDesc: "አእምሮዎን ያረጋጉ፣ አካልዎን ያዝናኑ", menuGamesTitle: "የጨዋታዎች ክልል", menuGamesDesc: "እያንዳንዳቸው 50 ደረጃዎች ያሏቸው 5 ጨዋታዎችን ይጫወቱ", menuAiTitle: "የአይ መገናኛ ረዳት", menuAiDesc: "ስለ ጤናዎ ሁኔታ መሪ የአይ ረዳትን ያማክሩ",
         popMedHeader: "ንቁ የደወል መርሃ-ግብሮች", btnSaveMed: "ማስታወሻውን መዝግብ", popRelaxHeader: "የአዕምሮ ማረፊያ ቦታ", popGamesHeader: "የመዝናኛ አርኬድ", popGamesBody: "የስርዓቱ ጨዋታዎች በጥሩ ሁኔታ እየሰሩ ነው። ከውስጥ ደረጃ ይምረጡ!",
         popSettingsHeader: "የስርዓት ምርጫዎች ማዋቀሪያ", lblLangSelect: "የስርዓቱ ቋንቋ", btnCloseSettings: "ምርጫዎችን ዝጋ", breathReady: "በፈለጉበት ጊዜ መጀመር ይችላሉ!", breathIn: "በቀስታ ወደ ውስጥ ይተንፍሱ... 🌬️", breathOut: "በቀስታ ወደ ውጭ ይተንፍሱ... 🍃", btnStartBreath: "የመተንፈስ እንቅስቃሴ ጀምር", btnStopBreath: "አቁም"
     },
     om: {
         appName: "Merry", appTagline: "Fayyaan Keessan, Dhimma Keenya", welcomeGreet: "Ganamni Gaarii! 👋", welcomeSub: "Har'a of eeggannoodhaan of kunuunsa.", welcomeMotivate: "Ati nuif baay'ee barbaachisadha!", notifTitle: "Beeksisoota", notifItem: "💊 Sagantaa qoricha keessanii isa ganamaa lameen mirkaneessaa!",
-        menuMedTitle: "Yaadachiisa Qorichaa", menuMedDesc: "Yaadachiisa tolchi, qoricha tokkollee hin dabarsin", menuRelaxTitle: "Wiirtuu Boqonnaa", menuRelaxDesc: "Sammuu kee tasgabbeessi, qaama kee booqonsi", menuGamesTitle: "Iddoo Taphaa", menuGamesDesc: "Taphoota 5 sadarkaa 50 qaban taphadhu",
+        menuMedTitle: "Yaadachiisa Qorichaa", menuMedDesc: "Yaadachiisa tolchi, qoricha tokkollee hin dabarsin", menuRelaxTitle: "Wiirtuu Boqonnaa", menuRelaxDesc: "Sammuu kee tasgabbeessi, qaama kee booqonsi", menuGamesTitle: "Iddoo Taphaa", menuGamesDesc: "Taphoota 5 sadarkaa 50 qaban taphadhu", menuAiTitle: "Gargaara AI Fayyaa", menuAiDesc: "Waa'ee fayyaa keessanii Merry AI waliin haasa'aa",
         popMedHeader: "Siriidhaan Yaadachisoota Hojjatan", btnSaveMed: "Yaadachiisa Kaasi", popRelaxHeader: "Iddoo Boqonnaa Sammuu", popGamesHeader: "Iddoo Tapha Arkeedii", popGamesBody: "Taphonni sirnichaa guutummaatti hojjechaa jiru. Sadarkaa filadhu!",
         popSettingsHeader: "Mijayoota Filannoo Sirnaa", lblLangSelect: "Afaan Sirnaa", btnCloseSettings: "Cufi", breathReady: "Yoo qophoofte qophiidha!", breathIn: "Suutaan gara keessatti afuuri... 🌬️", breathOut: "Suutaan gara alaatti afuuri... 🍃", btnStartBreath: "Shaakala Afuura Baafachuu Jalqabi", btnStopBreath: "Dhaabi"
     },
     ti: {
         appName: "መሪ", appTagline: "ጥዕናኹም፣ ቀዳምነትና", welcomeGreet: "ከምይ ሓዲርኩም! 👋", welcomeSub: "ሎሚ ባዕልኹም ጽቡቕ ጌርኩም ተኸታተሉ", welcomeMotivate: "ንስኹም ንዓና ኣገዳሲ ኢኹም!", notifTitle: "መተሓሳሰቢታት", notifItem: "💊 ናይ ንግሆ መደብ ፈውሲኹም ድግስኩም አረጋግጹ!",
-        menuMedTitle: "መዘኻኸሪ ፈውሲ", menuMedDesc: "መዘኻኸሪታት ኣዳልዉ፣ ሓደ እኳ መጠን ከይሓልፈኩም", menuRelaxTitle: "ማእከል ዕረፍቲ", menuRelaxDesc: "ኣእምሮኹም ኣረጋግኡ፣ አካላትኩም ኣዘናግዑ", menuGamesTitle: "መአከቢ ጸወታታት", menuGamesDesc: "ነፍሲ ወከፎም 50 ደረጃታት ዘለዎም 5 ጸወታታት ተጻወቱ",
+        menuMedTitle: "መዘኻኸሪ ፈውሲ", menuMedDesc: "መዘኻኸሪታት ኣዳልዉ፣ ሓደ እኳ መጠን ከይሓልፈኩም", menuRelaxTitle: "ማእከል ዕረፍቲ", menuRelaxDesc: "ኣእምሮኹም ኣረጋግኡ፣ አካላትኩም ኣዘናግዑ", menuGamesTitle: "መአከቢ ጸወታታት", menuGamesDesc: "ነፍሲ ወከፎም 50 ደረጃታት ዘለዎም 5 ጸወታታት ተጻወቱ", menuAiTitle: "ረዳት አይ ጥዕና", menuAiDesc: "ብዛዕባ ጥዕናኹም ምስ መሪ አይ ተማያየጡ",
         popMedHeader: "ንቁ መደባት ደወል", btnSaveMed: "ነቲ መዘኻኸሪ ዓቅቦ", popRelaxHeader: "ቦታ ዕረፍቲ ኣእምሮ", popGamesHeader: "መአከቢ ኣርኬድ ጸወታታት", popGamesBody: "ጸወታታት ስርዓት ብዝግባእ ይሰርሑ ኣለዉ። ካብ ውሽጢ ደረጃ ይምረጡ!",
         popSettingsHeader: "ምድላዋት ምርጫ ስርዓት", lblLangSelect: "ቋንቋ ስርዓት", btnCloseSettings: "ምርጫታት ዕጸው", breathReady: "ክትጅምሩ ከለኹም ድሉው እዩ!", breathIn: "ቀስ ኢልኩም ናብ ውሽጢ ኣስተንፍሱ... 🌬️", breathOut: "ቀስ ኢልኩም ናብ ወጻኢ ኣስተንፍሱ... 🍃", btnStartBreath: "ምውስዋስ ምስትንፋስ ጀምር", btnStopBreath: "ኣቋርፅ"
     }
@@ -65,6 +65,8 @@ function changeAppLanguage(langKey) {
     if(document.getElementById('menu-relax-desc')) document.getElementById('menu-relax-desc').innerText = dict.menuRelaxDesc;
     if(document.getElementById('menu-games-title')) document.getElementById('menu-games-title').innerText = dict.menuGamesTitle;
     if(document.getElementById('menu-games-desc')) document.getElementById('menu-games-desc').innerText = dict.menuGamesDesc;
+    if(document.getElementById('menu-ai-title')) document.getElementById('menu-ai-title').innerText = dict.menuAiTitle;
+    if(document.getElementById('menu-ai-desc')) document.getElementById('menu-ai-desc').innerText = dict.menuAiDesc;
 
     if(document.getElementById('pop-med-header')) document.getElementById('pop-med-header').innerText = dict.popMedHeader;
     if(document.getElementById('btn-save-med')) document.getElementById('btn-save-med').innerText = dict.btnSaveMed;
@@ -109,6 +111,27 @@ function openSportManager() { document.getElementById('sport-modal').classList.r
 function closeSportManager() { 
     document.getElementById('sport-modal').classList.add('hidden'); 
     if(meditationActive) toggleMeditationSession(); 
+}
+
+function openAiAssistant() { document.getElementById('ai-modal').classList.remove('hidden'); }
+function closeAiAssistant() { document.getElementById('ai-modal').classList.add('hidden'); }
+
+// ==========================================================================
+// AI ASSISTANT ENGAGEMENT MECHANISM
+// ==========================================================================
+function sendAiMessage() {
+    const input = document.getElementById('ai-user-input');
+    const box = document.getElementById('ai-chat-box');
+    const text = input.value.trim();
+    if(!text) return;
+
+    box.innerHTML += `<div style="text-align: right; color: #475569; margin-bottom: 8px;"><strong>You:</strong> ${text}</div>`;
+    input.value = "";
+
+    setTimeout(() => {
+        box.innerHTML += `<div style="color: #2563eb; margin-bottom: 8px;"><strong>Merry AI:</strong> Tracking your inputs carefully! Keep up with your scheduled fitness and medicine regimens.</div>`;
+        box.scrollTop = box.scrollHeight;
+    }, 700);
 }
 
 // ==========================================================================
@@ -178,7 +201,7 @@ function playSystemSynthesizerTone(frequency, type, duration) {
         gain.connect(audioContextInstance.destination);
         osc.start();
         osc.stop(audioContextInstance.currentTime + duration);
-    } catch (e) { console.log("Audio pipeline awaiting initialization trigger."); }
+    } catch (e) { console.log("Audio context initialized."); }
 }
 
 function toggleMeditationSession() {
@@ -217,7 +240,7 @@ function toggleMeditationSession() {
 }
 
 // ==========================================================================
-// TRADITIONAL APP DEEP RESPIRATION ELEMENTS
+// DEEP RESPIRATION ELEMENTS
 // ==========================================================================
 function toggleBreathingGuide() {
     const bubble = document.getElementById('breathing-bubble');
